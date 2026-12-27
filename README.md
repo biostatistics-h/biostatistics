@@ -6,7 +6,7 @@
 
 在线网址（手机和电脑通用）：
 
-https://biostatistics-hub.github.io/biostatistics/
+https://biostatistics-h.github.io/biostatistics/
 
 该站点由仓库 `biostatistics` 通过 GitHub Pages 发布；旧地址已迁移，请使用上面的新网址。
 
