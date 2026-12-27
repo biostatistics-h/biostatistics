@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="生物统计学·期末冲刺">
+<meta name="apple-mobile-web-app-title" content="生物统计学">
+<meta name="theme-color" content="#12384a">
+<title>生物统计学 · 期末冲刺</title>
+<style>:root{
+  --paper:#f4f1e9;--card:#fffdf8;--ink:#172b36;--muted:#61747c;--line:#dce2df;
+  --navy:#12384a;--teal:#187b73;--teal-soft:#e1f2ef;--gold:#e2a13c;--gold-soft:#fbf0d8;
+  --coral:#d96347;--coral-soft:#fbe8e2;--violet:#6754a3;--violet-soft:#ede9f8;
+  --ok:#1b7a55;--ok-soft:#e3f4eb;--bad:#b33b38;--bad-soft:#fbe9e6;
+  --shadow:0 12px 30px rgba(18,56,74,.09);--radius:18px;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(circle at 8% 0%,rgba(24,123,115,.10),transparent 32%),
+  radial-gradient(circle at 96% 6%,rgba(226,161,60,.13),transparent 30%),var(--paper);
+  color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #59a7b1;outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding-left:1.35em}
+li+li{margin-top:.28em}
+#app{max-width:1180px;margin:0 auto;padding:0 22px 36px;min-height:100vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0 14px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(244,241,233,.93);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;border:0;background:none;padding:0;text-align:left}
+.brand-logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:#fff;font:700 25px/1 var(--serif);box-shadow:0 5px 14px rgba(18,56,74,.25)}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text strong{font-size:20px;letter-spacing:.03em}
+.brand-text small{font-size:11px;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+.mainnav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mainnav button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:650;padding:8px 11px;border-radius:99px;transition:.16s}
+.mainnav button:hover{background:rgba(255,255,255,.72);color:var(--ink)}
+.mainnav button.active{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(18,56,74,.22)}
+.view{padding:26px 0 10px;animation:fade .24s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+.footer{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:34px;padding:18px 0 4px;color:var(--muted);font-size:12px}
+.link-btn{border:0;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:0}
+.link-btn:hover{color:var(--bad)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";width:18px;height:2px;background:currentColor;border-radius:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);gap:22px;align-items:stretch;margin:8px 0 22px}
+.hero-main{position:relative;overflow:hidden;border-radius:24px;padding:34px 36px;color:#fff;background:linear-gradient(135deg,#102f40 0%,#155d64 60%,#1a7b70 100%);box-shadow:var(--shadow)}
+.hero-main:after{content:"Σ";position:absolute;right:26px;bottom:-52px;font:700 190px/1 var(--serif);color:rgba(255,255,255,.08);pointer-events:none}
+.hero-main h1{font-size:clamp(30px,4.5vw,52px);line-height:1.18;letter-spacing:-.04em;margin:10px 0 12px;font-weight:800}
+.hero-main h1 span{color:#ffd796}
+.hero-main p{max-width:690px;color:rgba(255,255,255,.83);font-size:14px;line-height:1.85}
+.hero-main .eyebrow{color:#9be0d4}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.hero-tags span{border:1px solid rgba(255,255,255,.23);background:rgba(255,255,255,.09);padding:5px 11px;border-radius:99px;font-size:12px;color:#effaf7}
+.hero-side{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
+.ring-wrap{display:flex;align-items:center;gap:16px}
+.ring{width:112px;height:112px;flex:none;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring strong{font:600 25px/1 var(--serif);color:var(--navy)}
+.ring small{display:block;font-size:10px;color:var(--muted);text-align:center;margin-top:2px}
+.ring-label b{display:block;font-size:17px;margin-bottom:3px}
+.ring-label span{font-size:12px;color:var(--muted);line-height:1.65}
+.hero-side .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+.mini-stat{background:var(--paper);border-radius:11px;padding:10px 12px}
+.mini-stat b{display:block;font:600 20px/1.2 var(--serif);color:var(--navy)}
+.mini-stat span{font-size:10px;color:var(--muted)}
+.quick-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.section-head h2{font-size:22px;letter-spacing:-.02em}
+.section-head p{font-size:12px;color:var(--muted)}
+.route-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.route-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;gap:8px;min-height:148px;position:relative;overflow:hidden}
+.route-card .num{font:600 12px/1 var(--serif);color:var(--teal);letter-spacing:.08em}
+.route-card h3{font-size:16px}
+.route-card p{font-size:12px;color:var(--muted);line-height:1.7;flex:1}
+.route-card .progress-line{height:5px;background:#e8ebe6;border-radius:4px;overflow:hidden}
+.route-card .progress-line i{display:block;height:100%;background:var(--teal);border-radius:4px;width:0}
+.route-card small{font-size:10px;color:var(--muted)}
+.module-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.module-card{appearance:none;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px;box-shadow:0 5px 16px rgba(18,56,74,.04);transition:.18s;display:flex;flex-direction:column;min-height:168px}
+.module-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#b9d5d1}
+.module-card .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:700 20px/1 var(--serif);margin-bottom:12px}
+.module-card h3{font-size:17px;margin-bottom:4px}
+.module-card p{font-size:12px;color:var(--muted);line-height:1.65;flex:1}
+.module-card .meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.module-card .meta b{color:var(--teal)}
+.ico.teal{background:var(--teal-soft);color:var(--teal)}.ico.gold{background:var(--gold-soft);color:#9a6511}.ico.coral{background:var(--coral-soft);color:var(--coral)}.ico.violet{background:var(--violet-soft);color:var(--violet)}
+.note-panel{border:1px solid #cbdedb;background:rgba(238,248,246,.72);border-radius:16px;padding:16px 18px;margin-top:18px;font-size:12px;color:#36565a;line-height:1.8}
+.note-panel b{color:#124c49}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--navy);border-radius:10px;padding:9px 15px;font-size:13px;font-weight:700;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:#f0f4f2;border-color:#b7cbc9}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:#0c2b3a}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.teal:hover{background:#12645e}
+.btn.gold{background:#b67a1d;border-color:#b67a1d;color:#fff}
+.btn.gold:hover{background:#996413}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 10px;font-size:11px;border-radius:8px;min-height:34px}
+.btn.large{padding:12px 22px;font-size:14px;min-height:46px}
+.btn:disabled{opacity:.45}
+.module-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.module-head h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em;line-height:1.25;margin-top:4px}
+.module-head p{color:var(--muted);font-size:13px;margin-top:5px;max-width:760px}
+.metric-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;background:var(--card);padding:13px 0;margin-bottom:16px}
+.metric{padding:0 18px;min-width:0}.metric+.metric{border-left:1px solid var(--line)}
+.metric b{display:block;font:600 23px/1.15 var(--serif);color:var(--navy);white-space:nowrap}
+.metric span{font-size:10px;color:var(--muted)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.filter{border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--card);color:var(--muted);font-size:11px;font-weight:650}
+.filter.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.check-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer}
+.check-label input{accent-color:var(--teal);width:15px;height:15px}
+.progress-bar{height:6px;background:#e7eae5;border-radius:5px;overflow:hidden;margin:4px 0 18px}.progress-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#54b7a6);border-radius:5px;transition:width .25s}
+.stage-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 34px;box-shadow:var(--shadow);position:relative}
+.term-meta,.q-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:15px}
+.pill{display:inline-flex;align-items:center;border-radius:99px;padding:3px 9px;font-size:10px;font-weight:700;letter-spacing:.03em;background:var(--paper);color:var(--muted)}
+.pill.teal{background:var(--teal-soft);color:var(--teal)}.pill.gold{background:var(--gold-soft);color:#8f5b0a}.pill.coral{background:var(--coral-soft);color:#a2432e}.pill.violet{background:var(--violet-soft);color:#514187}.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.term-word{font-size:clamp(34px,5vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.18;margin:12px 0 18px}
+.term-hint{color:var(--muted);font-size:13px}
+.term-answer{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;animation:fade .2s ease}
+.term-answer p{font-size:16px;line-height:1.9}
+.key-line{margin-top:12px;background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:0 9px 9px 0;padding:10px 13px;font-size:13px;color:#6a4a12}
+.key-line b{color:#5a3d0a}
+.stage-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.stage-actions .spacer{flex:1}
+.self-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.stage-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.stage-count{color:var(--muted);font-size:12px}
+.q-tag-source{margin-left:auto;color:var(--muted);font-size:11px}
+.q-stem{font-family:var(--serif);font-size:clamp(21px,2.7vw,30px);line-height:1.55;letter-spacing:.005em;margin:8px 0 22px;font-weight:500;overflow-wrap:anywhere}
+.opts{display:grid;gap:10px}
+.opt{width:100%;min-height:56px;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;border:1px solid #cbd8d5;border-radius:11px;background:#fffefa;padding:11px 15px;text-align:left;font-size:16px;transition:.12s}
+.opt .letter{width:31px;height:31px;border-radius:8px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;font-weight:750;font-size:13px;color:var(--navy)}
+.opt .otext{font-family:var(--serif);font-size:clamp(16px,2vw,19px);line-height:1.45;overflow-wrap:anywhere}
+.opt .mark{font-size:11px;font-weight:800;white-space:nowrap}
+.opt:hover:enabled{border-color:var(--teal);background:#f2faf8}
+.opt.correct{border:2px solid var(--ok);background:var(--ok-soft);padding:10px 14px}.opt.correct .letter{background:var(--ok);border-color:var(--ok);color:#fff}.opt.correct .mark{color:var(--ok)}
+.opt.wrong{border:2px solid var(--bad);background:var(--bad-soft);padding:10px 14px}.opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}.opt.wrong .mark{color:var(--bad)}
+.opt:disabled:not(.correct):not(.wrong){opacity:.62}
+.feedback{margin-top:16px;font-size:14px;font-weight:750}
+.feedback.ok{color:var(--ok)}.feedback.bad{color:var(--bad)}
+.explain{margin-top:13px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;line-height:1.85;color:#40545c;animation:fade .2s ease}
+.explain b{color:var(--ink)}
+.complete-card{text-align:center;padding:50px 24px}
+.complete-icon{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--ok-soft);color:var(--ok);font-size:34px;margin:0 auto 15px;font-weight:800}
+.complete-card h2{font-size:26px;margin-bottom:6px}.complete-card p{color:var(--muted);font-size:13px;max-width:520px;margin:0 auto 18px}
+.worked-list{display:grid;gap:13px}
+.worked-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.worked-summary{padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.worked-index{width:38px;height:38px;border-radius:11px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font:700 15px/1 var(--serif);flex:none}
+.worked-body{flex:1;min-width:0}
+.worked-body h3{font-size:16px;line-height:1.5;margin:3px 0 4px}
+.worked-prompt{font-size:13px;color:var(--muted);line-height:1.75}
+.worked-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.worked-detail{padding:0 20px 20px 72px;animation:fade .2s ease}
+.worked-answer{background:#fbfaf6;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.85;color:#314850;overflow-x:auto;max-width:100%}
+.worked-answer p+p{margin-top:8px}.worked-answer ol,.worked-answer ul{margin:6px 0}
+.worked-answer b{color:var(--navy)}
+.mini-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px;background:#fff}
+.mini-table th,.mini-table td{border:1px solid var(--line);padding:6px 9px;text-align:center;white-space:nowrap}
+.mini-table th{background:var(--teal-soft);color:#0f5c57;font-weight:750}
+.lab-tabs,.sub-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card);color:var(--muted);font-size:12px;font-weight:750}
+.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.lab-grid{display:grid;grid-template-columns:minmax(290px,.72fr) minmax(0,1.28fr);gap:16px;align-items:start}
+.lab-grid>*{min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;max-width:100%}
+.panel h3{font-size:16px;margin-bottom:10px}
+.panel p.hint{font-size:12px;color:var(--muted);line-height:1.75;margin-bottom:10px}
+.field-label{display:block;font-size:11px;font-weight:750;color:var(--muted);margin:11px 0 5px;letter-spacing:.02em}
+textarea,input[type=text],input[type=number],select{width:100%;border:1px solid #cfdad6;border-radius:10px;background:#fffefa;padding:10px 12px;font-size:13px;line-height:1.7}
+textarea{resize:vertical;min-height:96px;font-family:ui-monospace,Consolas,"Microsoft YaHei",monospace}
+textarea.mono{font-family:ui-monospace,Consolas,monospace}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.result-area{margin-top:16px}
+.result-empty{color:var(--muted);font-size:13px;text-align:center;padding:28px}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 15px}
+.metric-box{background:var(--paper);border-radius:11px;padding:10px 12px;min-width:0}
+.metric-box b{display:block;font:600 19px/1.25 var(--serif);color:var(--navy);word-break:break-word}
+.metric-box span{font-size:10px;color:var(--muted)}
+.table-scroll{overflow-x:auto;max-width:100%;margin:10px 0 14px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.data-table{border-collapse:collapse;width:100%;font-size:12px;min-width:500px}
+.data-table th,.data-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.data-table tr:last-child td{border-bottom:0}
+.data-table th{background:#eef5f3;color:#164c4e;font-weight:750;position:sticky;top:0}
+.data-table td:first-child,.data-table th:first-child{text-align:left}
+.data-table tr.total-row td{font-weight:750;background:#faf8f1}
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 12px 8px;margin-top:12px}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px 6px}
+.chart-head h4{font-size:13px;color:var(--navy)}
+.svg-wrap{overflow-x:auto;max-width:100%}
+.svg-wrap svg{display:block;width:100%;height:auto;min-width:520px}
+.normal-table-wrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.normal-table{border-collapse:separate;border-spacing:0;width:100%;font-size:11px;font-variant-numeric:tabular-nums;min-width:660px}
+.normal-table th,.normal-table td{padding:6px 8px;border-bottom:1px solid #edf0ec;text-align:center;white-space:nowrap}
+.normal-table thead th{position:sticky;top:0;background:#eaf3f1;color:#145358;z-index:2}
+.normal-table tbody th{position:sticky;left:0;background:#f7f5ee;color:var(--navy);z-index:1}
+.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.formula-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px 18px}
+.formula-card .fname{font-size:13px;font-weight:750;color:var(--teal);margin-bottom:7px}
+.formula-card .fexpr{font-family:var(--serif);font-size:16px;line-height:1.65;color:var(--navy);background:#f7f5ed;border-radius:8px;padding:9px 11px;overflow-wrap:anywhere}
+.formula-card .fnote{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}
+.group-title{font-size:14px;font-weight:750;color:var(--navy);margin:22px 0 10px;padding-left:10px;border-left:3px solid var(--teal)}
+.calc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.calc-result{margin-top:14px;background:var(--paper);border-radius:12px;padding:14px}
+.calc-result .big{font:600 28px/1.25 var(--serif);color:var(--teal)}
+.calc-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.calc-kv div{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px}
+.calc-kv b{color:var(--navy)}
+.wrong-list{display:grid;gap:10px}
+.wrong-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.wrong-item .wrong-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.wrong-item .wrong-q{font-size:14px;font-weight:700;line-height:1.65}
+.wrong-item .wrong-a{font-size:12px;color:var(--muted);line-height:1.75;margin-top:6px}
+.wrong-item .wrong-a b{color:var(--teal)}
+.empty-state{background:var(--card);border:1px dashed #c6d4d1;border-radius:16px;padding:38px 20px;text-align:center;color:var(--muted);font-size:13px}
+.empty-state b{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.22s;z-index:90;box-shadow:0 8px 24px rgba(18,56,74,.25);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(16,38,48,.56);display:grid;place-items:center;z-index:80;padding:20px;backdrop-filter:blur(3px)}
+.modal-card{width:min(100%,430px);background:var(--card);border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.26)}
+.modal-card h2{font-size:20px;margin-bottom:8px}.modal-card p{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:18px}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px}
+.kbd-note{font-size:11px;color:var(--muted);margin-top:10px}
+.badge-done{background:var(--ok-soft);color:var(--ok);border-radius:99px;padding:3px 8px;font-size:10px;font-weight:750}
+@media(max-width:980px){.mainnav{max-width:560px}.hero{grid-template-columns:1fr}.hero-side{flex-direction:row;align-items:center;gap:20px;flex-wrap:wrap}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){#app{padding:0 14px 24px}.topbar{position:static;align-items:flex-start;flex-direction:column;gap:10px;padding-top:14px}.mainnav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:3px;max-width:none}.mainnav button{white-space:nowrap;font-size:12px;padding:7px 10px}.brand-logo{width:36px;height:36px;font-size:22px}.brand-text strong{font-size:18px}.hero-main{padding:25px 21px}.hero-main:after{font-size:130px;right:8px}.hero-side{padding:18px}.ring{width:92px;height:92px}.ring strong{font-size:21px}.module-grid{grid-template-columns:1fr 1fr;gap:10px}.module-card{padding:15px;min-height:165px}.route-grid{grid-template-columns:1fr}.metric-strip{grid-template-columns:1fr 1fr;padding:0}.metric{padding:11px 14px}.metric+.metric{border-left:0}.metric:nth-child(even){border-left:1px solid var(--line)}.metric:nth-child(n+3){border-top:1px solid var(--line)}.stage-card{padding:21px 17px;border-radius:17px}.worked-summary{padding:15px}.worked-detail{padding:0 15px 16px}.worked-index{width:33px;height:33px}.formula-grid{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr 1fr}.input-row{grid-template-columns:1fr}.calc-row{grid-template-columns:1fr!important}.opt{grid-template-columns:30px 1fr auto;padding:10px 12px;gap:9px}.solution-foot{flex-direction:column;align-items:stretch}.q-stem{font-size:21px}.section-head{align-items:flex-start;flex-direction:column;gap:3px}.footer{margin-top:26px}}
+@media print{.topbar,.footer,.mainnav,.btn,.toolbar,.lab-tabs,.sub-tabs,.modal,.toast{display:none!important}.view{padding:0}#app{max-width:none}.formula-card,.panel,.stage-card{box-shadow:none;break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <button class="brand" id="homeBtn" aria-label="回到首页">
+      <span class="brand-logo">σ</span>
+      <span class="brand-text"><strong>生物统计学</strong><small>期末冲刺 · 70 分保底路线</small></span>
+    </button>
+    <nav class="mainnav" id="mainnav" aria-label="功能导航">
+      <button data-nav="home" class="active">首页</button>
+      <button data-nav="terms">名词解释</button>
+      <button data-nav="tf">判断题</button>
+      <button data-nav="mcq">选择题</button>
+      <button data-nav="worked">简答计算</button>
+      <button data-nav="lab">统计实验室</button>
+      <button data-nav="handbook">公式查表</button>
+      <button data-nav="wrong">错题本</button>
+    </nav>
+  </header>
+
+  <main id="home" class="view"></main>
+  <main id="terms" class="view" hidden></main>
+  <main id="practice" class="view" hidden></main>
+  <main id="worked" class="view" hidden></main>
+  <main id="lab" class="view" hidden></main>
+  <main id="handbook" class="view" hidden></main>
+  <main id="wrong" class="view" hidden></main>
+
+  <footer class="footer">
+    <span>覆盖所给题库、期中卷、2019–20 A 卷与复习提纲 · 答案均重新计算校对</span>
+    <button class="link-btn" id="resetBtn">重置全部学习记录</button>
+  </footer>
+</div>
+
+<div class="modal" id="resetModal" hidden role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal-card">
+    <h2 id="resetTitle">重置学习记录？</h2>
+    <p>名词解释、判断题、选择题、简答计算题的掌握记录、错题本和实验室使用记录都会清空，题库本身不会删除。</p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="cancelReset">取消</button>
+      <button class="btn danger" id="confirmReset">确认重置</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const BIOSTAT_DATA = {"terms":[{"id":"t01","term":"生物统计学","category":"绪论与资料","priority":1,"def":"数理统计的原理和方法在生物学研究中的应用；研究生命过程中如何用样本推断总体，包括试验设计和统计分析两大部分。","key":"样本推断总体；试验设计＋统计分析"},{"id":"t02","term":"总体","category":"绪论与资料","priority":1,"def":"具有相同性质或共同特征的个体所组成的集合。总体中所含个体的数目称为总体容量，记作 N。","key":"研究对象的全体；参数来自总体"},{"id":"t03","term":"样本","category":"绪论与资料","priority":1,"def":"按一定抽样规则从总体中抽出的若干个体所组成的集合。样本中所含个体的数目 n 称为样本容量（样本含量）。","key":"从总体中抽出的一部分；统计量来自样本"},{"id":"t04","term":"参数","category":"绪论与资料","priority":1,"def":"描述总体特征的常数或数量指标，常用希腊字母表示，例如总体均数 μ、总体标准差 σ、总体率 π。","key":"总体特征；常数；希腊字母"},{"id":"t05","term":"统计量（统计数）","category":"绪论与资料","priority":1,"def":"由样本观测值计算出来的、用于描述样本特征或估计总体参数的函数，不含未知总体参数，常用英文字母表示，如 x̄、s、s²。","key":"由样本计算；随机变量；用于估计总体参数"},{"id":"t06","term":"随机抽样","category":"绪论与资料","priority":2,"def":"在抽样时使总体中每个个体都有同等机会被抽入样本的抽样方法。随机抽样是保证样本代表性、正确进行统计推断的基础。","key":"每个个体等机会被抽中"},{"id":"t07","term":"数量性状资料","category":"绪论与资料","priority":2,"def":"表现为数值大小、通过测量或计数获得的资料。其中测量得到的是计量资料（连续变量），计数得到的是计数资料（离散变量）。","key":"数值型；计量/计数"},{"id":"t08","term":"质量性状资料","category":"绪论与资料","priority":2,"def":"只能观察或分类、不能直接测量数值大小的属性资料，例如血型、毛色、是否患病等。计数后常以次数或率表示。","key":"类别/属性；如血型"},{"id":"t09","term":"准确性","category":"绪论与资料","priority":2,"def":"观测值（或估计值）与客观真值相接近的程度。系统误差主要影响准确性。","key":"离真值近不近"},{"id":"t10","term":"精确性","category":"绪论与资料","priority":2,"def":"在相同条件下对同一指标重复观测时，各观测值彼此接近的程度。随机误差主要影响精确性。","key":"重复观测彼此近不近"},{"id":"t11","term":"随机误差","category":"绪论与资料","priority":1,"def":"由许多无法控制的偶然因素引起的误差，其大小和方向不定，但有一定统计规律。随机误差只能设法减小，不能完全消除。","key":"偶然因素；方向大小不定；可减小不可消除"},{"id":"t12","term":"系统误差","category":"绪论与资料","priority":1,"def":"由处理因素以外的条件明显不一致、仪器不准、方法有偏等造成的带有方向性、倾向性的偏差。通过严格控制条件可消除或校正。","key":"方向性偏差；可校正"},{"id":"t13","term":"试验误差","category":"绪论与资料","priority":2,"def":"试验中受偶然因素或非处理因素影响，使观测值偏离处理真实值的差异。统计学上的试验误差通常指随机误差。","key":"通常指随机误差"},{"id":"t14","term":"算术平均数","category":"描述统计","priority":1,"def":"全部观测值之和除以观测值个数：x̄=Σx/n。它反映资料的集中性，具有离均差之和为 0、离均差平方和最小两条重要性质。","key":"Σx/n；离均差和0；平方和最小"},{"id":"t15","term":"中位数","category":"描述统计","priority":1,"def":"将资料按大小顺序排列后处于中间位置的观测值。n 为奇数取中间一个数；n 为偶数取中间两个数的平均数。中位数受极端值影响小，适合偏态资料。","key":"排序取中间；抗极端值"},{"id":"t16","term":"众数","category":"描述统计","priority":2,"def":"资料中出现次数最多的观测值，或频数最多一组的中点值。","key":"出现次数最多"},{"id":"t17","term":"几何平均数","category":"描述统计","priority":2,"def":"n 个观测值的乘积开 n 次方，或对观测值取对数后求算术平均再还原。常用于比率型、按倍数变化的数据，要求观测值为正数。","key":"乘法/倍数数据；取对数再还原"},{"id":"t18","term":"极差（全距）","category":"描述统计","priority":2,"def":"样本中最大观测值与最小观测值之差，R=max−min。计算简单，但只利用两端值，受极端值影响大。","key":"最大值−最小值"},{"id":"t19","term":"方差","category":"描述统计","priority":1,"def":"衡量观测值围绕平均数离散程度的指标。样本方差 s²=Σ(x−x̄)²/(n−1)，分母为自由度 n−1，是总体方差 σ² 的无偏估计。","key":"离均差平方和/(n−1)；s² 无偏"},{"id":"t20","term":"标准差","category":"描述统计","priority":1,"def":"方差的算术平方根，s=√s²。与原数据同单位，是衡量资料离散程度的常用指标；标准差越大，观测值越分散。","key":"方差开平方；同单位"},{"id":"t21","term":"标准误","category":"描述统计","priority":1,"def":"样本统计量抽样分布的标准差，常指样本平均数的标准误。σ 已知时 σ_x̄=σ/√n，未知时估计为 s/√n。它反映抽样误差大小和样本平均数的精确性。","key":"统计量抽样的标准差；σ/√n 或 s/√n"},{"id":"t22","term":"变异系数","category":"描述统计","priority":1,"def":"标准差与算术平均数之比，常写成百分数：CV=s/x̄×100%。它是相对变异量，可用于比较单位不同或均数相差较大的两组资料的变异程度。","key":"s/x̄×100%；相对变异；单位/均数不同时用"},{"id":"t23","term":"概率","category":"概率分布","priority":2,"def":"随机事件发生可能性大小的度量，取值在 0 到 1 之间。统计定义下，当试验次数足够多时，事件发生的频率稳定在某个常数附近，这个常数就是概率。","key":"可能性大小；0～1"},{"id":"t24","term":"小概率原理","category":"概率分布","priority":1,"def":"概率很小的事件在一次试验中几乎不可能发生。若在原假设成立的条件下，某事件发生的概率很小，而一次抽样中竟发生了，就有理由怀疑原假设，从而拒绝 H0。","key":"小概率事件一次试验几乎不发生；假设检验基础"},{"id":"t25","term":"随机事件","category":"概率分布","priority":2,"def":"在一定条件下可能发生也可能不发生的事件。随机试验的所有可能结果对应样本空间。","key":"可能发生也可能不发生"},{"id":"t26","term":"互斥事件","category":"概率分布","priority":2,"def":"不能同时发生的两个事件。若 A、B 互斥，则 P(AB)=0，P(A+B)=P(A)+P(B)。","key":"不能同时发生；P(AB)=0"},{"id":"t27","term":"独立事件","category":"概率分布","priority":2,"def":"一个事件的发生与否不影响另一个事件发生的概率。若 A、B 独立，则 P(AB)=P(A)P(B)。独立事件不等于互斥事件。","key":"互不影响；P(AB)=P(A)P(B)"},{"id":"t28","term":"二项分布","category":"概率分布","priority":2,"def":"n 次独立重复试验中，每次只有“成功/失败”两种结果，成功概率为 p，成功次数 X 的分布。P(X=x)=C(n,x)p^x q^(n−x)，有两个参数 n、p；均数 np，方差 npq。","key":"n 次独立试验；只有两种结果；参数 n、p"},{"id":"t29","term":"泊松分布","category":"概率分布","priority":2,"def":"描述一定时间或空间内稀有事件发生次数的离散型分布，只有一个参数 λ。P(X=x)=e^(−λ)·λ^x/x!，其均数与方差都等于 λ。","key":"稀有事件计数；单参数 λ；均数=方差=λ"},{"id":"t30","term":"正态分布","category":"概率分布","priority":1,"def":"一种连续型对称钟形分布，记作 X~N(μ,σ²)。由均数 μ 和方差 σ²（标准差 σ）两个参数决定：μ 决定中心位置，σ 决定曲线展开程度；均数=中位数=众数。","key":"连续对称钟形；μ 居中，σ 定胖瘦"},{"id":"t31","term":"标准正态分布","category":"概率分布","priority":1,"def":"均数 μ=0、标准差 σ=1 的正态分布。任意正态变量经标准化 u=(X−μ)/σ 后服从标准正态分布 N(0,1)。","key":"N(0,1)；标准化 u=(X−μ)/σ"},{"id":"t32","term":"中心极限定理","category":"概率分布","priority":1,"def":"从均数为 μ、方差为 σ² 的总体中抽取容量 n 的随机样本，当 n 足够大时，样本均数 x̄ 的抽样分布近似服从均数 μ、方差 σ²/n 的正态分布。它是大样本推断的理论基础。","key":"n 大时，x̄ 近似正态；均数 μ、方差 σ²/n"},{"id":"t33","term":"统计推断","category":"统计推断","priority":1,"def":"由样本统计量对总体参数或总体特征进行推断，包括参数估计和假设检验两大部分。","key":"样本→总体；参数估计＋假设检验"},{"id":"t34","term":"参数估计","category":"统计推断","priority":1,"def":"用样本统计量估计总体未知参数，分为点估计和区间估计。","key":"点估计＋区间估计"},{"id":"t35","term":"点估计","category":"统计推断","priority":2,"def":"直接用样本统计量（如 x̄、s²）的数值作为相应总体参数（μ、σ²）的估计值。","key":"统计量直接作为参数的估计值"},{"id":"t36","term":"置信区间","category":"统计推断","priority":1,"def":"在给定置信度 1−α 下，由样本构造的一个区间，使它以 1−α 的概率包含总体参数。如 σ 已知时总体均数的 95% 置信区间为 x̄±1.96σ/√n。","key":"x̄±u_{α/2}·σ/√n（σ 已知）"},{"id":"t37","term":"置信度（置信水平）","category":"统计推断","priority":2,"def":"区间估计中，总体参数落在所构造置信区间内的概率保证，记作 1−α，常用 95% 或 99%。","key":"1−α；95% / 99%"},{"id":"t38","term":"假设检验","category":"统计推断","priority":1,"def":"先对总体提出原假设 H0 和备择假设 HA，选定显著性水平 α，在 H0 成立条件下计算检验统计量，根据小概率原理判断是否拒绝 H0。","key":"H0/HA；α；统计量；小概率原理"},{"id":"t39","term":"原假设与备择假设","category":"统计推断","priority":2,"def":"原假设 H0 是待检验的、通常表示无差异或无效应的假设；备择假设 HA 是拒绝 H0 后准备接受的、表示有差异或有方向效应的假设。两者相互对立。","key":"H0 无差异；HA 有差异/方向"},{"id":"t40","term":"显著性水平","category":"统计推断","priority":1,"def":"假设检验中事先规定的、用来判定小概率事件的标准，即 H0 为真时却被拒绝的概率 α，常取 0.05 或 0.01。","key":"α；0.05 / 0.01；犯Ⅰ型错误的概率"},{"id":"t41","term":"Ⅰ型错误（α错误）","category":"统计推断","priority":1,"def":"H0 本来为真，但检验结果拒绝了 H0，即犯了“弃真”的错误。犯Ⅰ型错误的概率为 α。","key":"弃真；H0 真却拒绝；概率 α"},{"id":"t42","term":"Ⅱ型错误（β错误）","category":"统计推断","priority":1,"def":"H0 本来不真，但检验结果没有拒绝（接受了）H0，即犯了“纳伪”的错误。犯Ⅱ型错误的概率为 β。","key":"纳伪；H0 假却接受；概率 β"},{"id":"t43","term":"检验效能（功效）","category":"统计推断","priority":2,"def":"当 H0 不真时，正确拒绝 H0 的概率，等于 1−β。样本量增大、α 增大或差异增大时，检验效能提高。","key":"1−β；正确检出差异的能力"},{"id":"t44","term":"适合性检验","category":"统计推断","priority":2,"def":"用 χ² 检验比较观测次数与按某种理论假设得到的理论次数是否相符，用于判断资料是否符合某一理论比例或分布。","key":"χ²；观测数 vs 理论数；如 9:3:3:1"},{"id":"t45","term":"独立性检验","category":"统计推断","priority":2,"def":"用 χ² 检验判断两个分类变量（两个因素）彼此独立还是相互关联；或检验多个样本率/构成比是否相同。自由度为 (r−1)(c−1)。","key":"χ² 列联表；两因素是否相关"},{"id":"t46","term":"试验设计三原则","category":"试验设计","priority":1,"def":"重复、随机化、局部控制。重复用于估计和减小随机误差；随机化避免系统偏差并使各处理机会均等；局部控制把环境差异控制在区组内，降低试验误差。","key":"重复、随机、局部控制"},{"id":"t47","term":"重复","category":"试验设计","priority":2,"def":"同一处理在多个相互独立的试验单位上实施。重复数越多，试验误差的估计越可靠，样本均数的标准误越小。","key":"同一处理实施多个试验单位"},{"id":"t48","term":"随机化","category":"试验设计","priority":2,"def":"各处理或处理组合被安排到哪个试验单位完全随机，排除主观偏向，使非处理因素对各处理的影响趋于均衡。","key":"试验单位分配无主观偏向"},{"id":"t49","term":"局部控制","category":"试验设计","priority":2,"def":"将环境条件相近的试验单位划为区组，在区组内比较各处理，把区组间差异从试验误差中分离出来，降低误差。","key":"划分区组，控制环境差异"},{"id":"t50","term":"完全随机设计","category":"试验设计","priority":2,"def":"将全部试验单位完全随机地分为若干组，每组实施一种处理。设计简单、统计方法直接，但要求试验单位较一致。","key":"全部试验单位直接随机分组"},{"id":"t51","term":"随机区组设计","category":"试验设计","priority":2,"def":"按环境条件或试验材料的差异划分若干区组，每个区组内安排一个重复的全部处理，并在区组内随机排列各处理。可消除区组间差异，提高精确度。","key":"区组内随机排列全部处理"},{"id":"t52","term":"拉丁方设计","category":"试验设计","priority":2,"def":"将试验单位按行、列两个方向划分为区组，使每个处理在每一行、每一列中各出现一次的设计。可同时控制两个方向的系统差异。","key":"行、列双向控制；每处理每行每列一次"},{"id":"t53","term":"裂区设计","category":"试验设计","priority":2,"def":"一种两因素设计：先把主处理随机分配到大区（主区），再在主区内随机分配副处理到小区。适合因素精度要求不同的试验。","key":"主区＋副区；二级随机"},{"id":"t54","term":"方差分析","category":"方差分析","priority":1,"def":"把全部观测值的总变异分解为处理（组间）变异和误差（组内）变异，计算均方并作 F 检验，从而判断多个总体均数是否相等的方法。要求独立、正态、方差齐性等条件。","key":"总变异=组间+组内；F=MS组间/MS误差；多组均数"},{"id":"t55","term":"多重比较","category":"方差分析","priority":1,"def":"方差分析 F 检验拒绝 H0 后，进一步对多个样本均数进行两两比较，判断哪些处理间差异显著。常用 LSD、Duncan/SSR、Tukey 等方法。","key":"F 显著后进行；两两比较均数"},{"id":"t56","term":"LSD（最小显著差数）","category":"方差分析","priority":2,"def":"最小显著差数法。用两均数差数标准误和 t 临界值得到最小显著差数，若两均数之差≥LSD 即判为显著。实质是 t 检验，适合预先计划的比较或方差分析显著后的成对比较。","key":"LSD=t_{α/2,dfe}·√[MSE(1/n1+1/n2)]"},{"id":"t57","term":"相关分析","category":"回归与相关","priority":2,"def":"研究两个或多个随机变量之间线性关系的方向和密切程度，不分自变量和因变量。简单线性相关用相关系数 r 度量。","key":"相互关系的方向与密切程度；不分自变量/因变量"},{"id":"t58","term":"回归分析","category":"回归与相关","priority":1,"def":"研究一个变量（依变量 y）对另一个或多个变量（自变量 x）的依存关系，建立回归方程，用于估计、预测和控制。一元线性回归用最小二乘法估计参数。","key":"依存关系；最小二乘法；预测"},{"id":"t59","term":"回归系数","category":"回归与相关","priority":1,"def":"一元线性回归方程 ŷ=a+bx 中的 b，即回归直线斜率。表示自变量 x 每增加一个单位，依变量 y 平均改变 b 个单位。","key":"斜率；x 每增 1 单位，y 平均改变 b"},{"id":"t60","term":"回归截距","category":"回归与相关","priority":1,"def":"回归直线 ŷ=a+bx 在 y 轴上的截距 a，是 x=0 时 y 的估计值，表示 x 取 0 时 y 的基线水平。","key":"x=0 时的 ŷ；y 轴截距"},{"id":"t61","term":"相关系数","category":"回归与相关","priority":1,"def":"度量两个变量线性相关方向和密切程度的统计量，样本相关系数 r 取值在 −1 到 1 之间。r>0 为正相关，r<0 为负相关，|r| 越接近 1 线性关系越密切；r=0 表示不存在线性相关，不排除非线性关系。","key":"−1≤r≤1；符号定方向，绝对值定强度"},{"id":"t62","term":"决定系数","category":"回归与相关","priority":1,"def":"回归平方和占总平方和的比例，R²=SSR/SST，表示回归方程能解释的 y 变异所占的百分比。一元线性回归中 R²=r²，取值范围 0～1。","key":"SSR/SST；解释变异的比例；R²=r²"},{"id":"t63","term":"回归平方和","category":"回归与相关","priority":2,"def":"回归线上各估计值与其总均数之差的平方和，反映 x 对 y 的线性回归所造成的变异部分。一元线性回归中 SSR=b²Lxx=bLxy。","key":"SSR；由回归解释的变异"},{"id":"t64","term":"残差平方和（剩余平方和）","category":"回归与相关","priority":2,"def":"各观测值与其回归估计值之差的平方和，反映除 x 的线性影响以外其他因素和随机误差造成的变异。一元线性回归中 SSE=SST−SSR。","key":"SSE=Σ(y−ŷ)²；未解释变异"},{"id":"t65","term":"估计标准误","category":"回归与相关","priority":2,"def":"回归方程估计误差的标准差，s_{y·x}=√[SSE/(n−2)]。它衡量各观测点围绕回归线的离散程度，越小说明回归方程的估计精度越高。","key":"√[SSE/(n−2)]；点围绕回归线的离散"},{"id":"t66","term":"因素、水平与处理","category":"试验设计","priority":2,"def":"因素（试验因素）是试验中要研究的、对试验指标可能有影响的原因或条件；水平是因素所处的具体状态或数量等级；处理是事先设计好并实施在试验单位上的具体措施或措施组合。","key":"因素=研究原因；水平=状态/等级；处理=实施措施"},{"id":"t67","term":"试验单位","category":"试验设计","priority":2,"def":"试验中能够接受不同处理、并作为独立观测载体的基本单位，如一只动物、一个小区、一盆植物。","key":"接受处理的独立载体"},{"id":"t68","term":"准确性、精确性与试验误差的关系","category":"绪论与资料","priority":2,"def":"准确性指观测值与真值接近程度，主要受系统误差影响；精确性指重复观测值彼此接近程度，主要受随机误差影响。精确性高不代表准确性一定高，两者相互独立。","key":"准确性←系统误差；精确性←随机误差"}],"tf":[{"id":"j01","tag":"绪论","source":"期末题库","q":"对于有限总体，不必用统计推断方法。","a":false,"e":"错误。有限总体若容量很大、无法全部调查，仍要用样本去推断总体；统计推断也适用于有限总体。"},{"id":"j02","tag":"绪论","source":"期中/补充","q":"资料的精确性高，其准确性也一定高。","a":false,"e":"错误。精确性高只说明重复观测值彼此接近；若存在系统误差，可能很精确但离真值较远，准确性不一定高。"},{"id":"j03","tag":"绪论","source":"期中/A卷","q":"在试验设计中，随机误差只能减小，而不能完全消除。","a":true,"e":"正确。随机误差由大量偶然因素造成，可通过重复、增加样本量、改善试验条件减小，但不能完全消除；系统误差则可通过严格控制条件避免或校正。"},{"id":"j04","tag":"绪论","source":"期中/A卷","q":"统计学上的试验误差，通常指随机误差。","a":true,"e":"正确。试验误差广义上包括系统误差和随机误差，但统计学分析中的“试验误差”通常专指随机误差。"},{"id":"j05","tag":"资料类型","source":"期末题库/期中","q":"计数资料属于连续性变量资料，计量资料属于非连续性变量资料。","a":false,"e":"错误。计数资料是离散型（非连续）变量资料；计量资料是连续型变量资料。两者说反了。"},{"id":"j06","tag":"描述统计","source":"期末题库/期中","q":"资料中出现次数最多的那个观测值或频数最多一组的中点值，称为众数。","a":true,"e":"正确。这是众数的定义；频数分布表资料用频数最多一组的中点值作为众数。"},{"id":"j07","tag":"描述统计","source":"期末题库/期中","q":"变异系数是样本变量的绝对变异量。","a":false,"e":"错误。变异系数 CV=s/x̄×100%，是相对变异量，消除了单位或均数水平不同的影响。"},{"id":"j08","tag":"概率","source":"期中/A卷","q":"事件 A 的发生和事件 B 的发生毫无关系，则事件 A 和事件 B 为互斥事件。","a":false,"e":"错误。毫无关系说明两事件相互独立，P(AB)=P(A)P(B)；互斥是无法同时发生，P(AB)=0。两者不是同一概念。"},{"id":"j09","tag":"描述统计","source":"期中/A卷","q":"样本标准差 s 是总体标准差 σ 的无偏估计值。","a":false,"e":"错误。样本方差 s² 是总体方差 σ² 的无偏估计；样本标准差 s 并不是 σ 的无偏估计。"},{"id":"j10","tag":"假设检验","source":"期中/A卷","q":"作假设检验时，若 |u|>uα，应该接受 H0，否定 HA。","a":false,"e":"错误。|u|>uα 落入拒绝域，应拒绝 H0、接受 HA；只有 |u|<uα 时才不拒绝 H0。"},{"id":"j11","tag":"假设检验","source":"期末题库","q":"第一类错误只有在接受 H0 时才会发生，第二类错误只有在否定 H0 时才会发生。","a":false,"e":"错误。Ⅰ型错误是 H0 为真却被拒绝，即弃真；Ⅱ型错误是 H0 不真却未被拒绝（接受 H0），即纳伪。说反了。"},{"id":"j12","tag":"假设检验","source":"期末题库","q":"只要总体方差未知，就必须用 t 检验；大样本也不能用 u 检验近似。","a":false,"e":"错误。总体方差未知时，小样本且正态总体常用 t 检验；大样本时样本标准差可较好地估计总体标准差，也可用 u 检验近似。"},{"id":"j13","tag":"假设检验","source":"期末题库","q":"大样本（n≥30）一律用 u 检验，小样本（n<30）一律用 t 检验。","a":false,"e":"错误。检验方法取决于设计类型、总体分布、总体方差是否已知、样本量等，并非只看 n 是否大于 30。小样本方差已知也可用 u 检验；两独立样本方差不齐还可能用校正 t 检验。"},{"id":"j14","tag":"假设检验","source":"期末题库","q":"成对数据显著性检验的自由度等于 2(n−1)。","a":false,"e":"错误。配对 t 检验是对差值 d 做单样本 t 检验，自由度 df=n−1（n 为对子数）。"},{"id":"j15","tag":"参数估计","source":"期末题库","q":"在样本量等其他条件不变时，α 越小，相应的置信区间越大。","a":true,"e":"正确。置信度 1−α 越大（α 越小），临界值越大，置信区间越宽，估计越精确度越低但可靠性越高。"},{"id":"j16","tag":"方差分析","source":"期末题库","q":"方差的同质性是指各总体的方差相等。","a":true,"e":"正确。方差同质性（方差齐性）指各处理所来自的总体方差相等，是方差分析和两样本 t 检验的常用前提；不是要求各样本方差完全相等。"},{"id":"j17","tag":"假设检验","source":"期末题库","q":"在小样本资料中，成组数据和成对数据的均数假设检验都可以采用 t 检验（满足相应前提时）。","a":true,"e":"正确。成组数据用独立样本 t 检验（方差齐），成对数据用配对 t 检验；均要求总体近似正态，成组还要求方差齐性。"},{"id":"j18","tag":"假设检验","source":"期末题库","q":"在同一显著水平下，双侧检验的临界正态离差绝对值大于单侧检验。","a":true,"e":"正确。例如 α=0.05 时，双侧 u0.05=1.96，单侧 u0.05=1.645，双侧临界值更大。"},{"id":"j19","tag":"概率分布","source":"综合题","q":"F 分布的概率密度曲线是对称曲线。","a":false,"e":"错误。F 分布取值非负、右偏（不对称）；它的倒数关系可用于双侧临界值换算，但曲线本身不对称。"},{"id":"j20","tag":"描述统计","source":"综合题","q":"在极差一定时，组距和组数成反比。","a":true,"e":"正确。组数≈极差/组距；组距越大，组数越少，二者成反比关系。"},{"id":"j21","tag":"资料类型","source":"综合题","q":"粮食总产量属于离散型数据。","a":false,"e":"错误。粮食总产量是称量/计量得到的连续型（计量）资料，可以取小数；离散型是计数得到的整数。"},{"id":"j22","tag":"假设检验","source":"综合题","q":"在配对数据资料用 t 检验比较时，若对数 n=13，则查 t 表的自由度为 12。","a":true,"e":"正确。配对 t 检验自由度 df=n−1=13−1=12。"},{"id":"j23","tag":"卡方检验","source":"期末题库","q":"χ² 检验只适用于离散型资料的假设检验。","a":false,"e":"错误。χ² 检验最常用于计数资料的适合性检验和独立性检验，也可用于正态总体方差的同质性检验等，涉及的统计量服从连续型 χ² 分布。"},{"id":"j24","tag":"卡方检验","source":"期末题库","q":"χ² 检验中进行 2×c（c≥3）列联表的独立性检验时，不需要进行连续性矫正。","a":true,"e":"正确。连续性矫正一般只在自由度 df=1（如 2×2 表）时使用；2×c（c≥3）自由度为 c−1≥2，不作连续性矫正。"},{"id":"j25","tag":"卡方检验","source":"期末题库","q":"对同一资料，进行连续性矫正的 χ²c 值要比未矫正的 χ² 值小。","a":true,"e":"正确。2×2 表的 Yates 矫正将 |O−T| 减去 0.5 后再平方，所以矫正后的 χ²c 小于未矫正值，检验更保守。"},{"id":"j26","tag":"卡方检验","source":"期末题库/综合","q":"χ² 检验时，若 χ²>χ²α，则 P<α，应拒绝 H0、接受 HA，差异达显著水平。","a":true,"e":"正确。χ² 检验是右侧检验，实得 χ² 大于右侧临界值，说明落入拒绝域，P<α，拒绝 H0。"},{"id":"j27","tag":"卡方检验","source":"期末题库","q":"比较观测值与理论值是否符合的假设检验称为适合性检验；研究两个分类因素是否独立的检验称为独立性检验。","a":true,"e":"正确。适合性检验看观测次数与理论次数是否吻合；独立性检验看两个分类变量是否相互独立。"},{"id":"j28","tag":"方差分析","source":"期末题库","q":"LSD 检验方法实质上就是 t 检验。","a":true,"e":"正确。LSD 法用两均数差数的标准误和 t 临界值构造最小显著差数，本质是两均数比较的 t 检验，但未控制多重比较的总Ⅰ型错误率。"},{"id":"j29","tag":"方差分析","source":"期末题库","q":"二因素有重复观测值的数据资料可以分析两个因素间的交互作用。","a":true,"e":"正确。两因素有重复（每个处理组合有多个观测值）时，可把交互作用从误差中分离出来检验。"},{"id":"j30","tag":"方差分析","source":"期末题库","q":"在方差分析中，对缺失数据进行弥补时，应使补上数据后的误差平方和最小。","a":true,"e":"正确。缺失值估计的常用原则是使误差平方和最小，使处理平方和最大化。"},{"id":"j31","tag":"方差分析","source":"期末题库","q":"方差分析必须满足正态性、可加性和方差同质性三个基本假定，并要求观测相互独立。","a":true,"e":"正确。方差分析要求各处理独立、误差近似正态、方差齐性（以及模型可加性）；不满足时可作数据转换或改用非参数方法。"},{"id":"j32","tag":"方差分析","source":"期末题库","q":"当资料不符合方差分析基本假定时，可考虑平方根转换、对数转换、反正弦转换等。","a":true,"e":"正确。方差与均数成比例常用平方根转换；数据呈倍数变化/右偏时常用对数转换；百分数或比例常见反正弦转换。"},{"id":"j33","tag":"方差分析","source":"期末题库","q":"方差分析中 F 检验显著，说明任意两个处理均数之间都差异显著。","a":false,"e":"错误。F 显著只能说明至少有两组（或各处理）均数不全相等，具体哪两组不同要进行多重比较。"},{"id":"j34","tag":"方差分析","source":"补充","q":"单因素方差分析中 F=MS组间/MS组内；F 越大，越倾向拒绝 H0。","a":true,"e":"正确。若组间均方远大于组内（误差）均方，说明组间差异超过随机误差，F 大且 P 小，倾向拒绝“各组总体均数相等”。"},{"id":"j35","tag":"假设检验","source":"补充","q":"假设检验中，若 P≤α，则拒绝 H0；若 P>α，则没有充分理由拒绝 H0。","a":true,"e":"正确。P 是在 H0 成立时出现当前或更极端结果的概率。P≤α 落入拒绝域；P>α 只能说不拒绝 H0，不能证明 H0 一定正确。"},{"id":"j36","tag":"假设检验","source":"补充","q":"P>0.05 说明原假设一定正确。","a":false,"e":"错误。P>0.05 只说明没有充分证据拒绝 H0，可能是差异确实小，也可能是样本量不足、检验效能低；不能把“不拒绝”当作“证明无差异”。"},{"id":"j37","tag":"假设检验","source":"补充","q":"差异达到统计显著，就说明差异在实际生产中一定很大、很重要。","a":false,"e":"错误。统计显著表示差异不太可能仅由抽样误差引起；是否具有实际意义还要看差异大小、专业背景和置信区间。"},{"id":"j38","tag":"概率分布","source":"补充","q":"t 分布以 0 为中心左右对称，尾部比标准正态分布更厚；自由度越大越接近标准正态分布。","a":true,"e":"正确。t 分布由自由度决定，均数 0；df 增大时趋近 N(0,1)，小样本时尾部较厚、峰顶较低。"},{"id":"j39","tag":"概率分布","source":"期末题库","q":"正态分布曲线由参数 μ 和 σ 决定；μ 决定曲线在 x 轴上的中心位置，σ 决定曲线的展开程度。","a":true,"e":"正确。μ 是位置参数，曲线关于 x=μ 对称；σ 是尺度参数，σ 越大曲线越矮宽、越分散。"},{"id":"j40","tag":"描述统计","source":"补充","q":"对每个观测值都加上同一个常数 a，标准差不变；若都乘以正数 k，标准差变为原来的 k 倍。","a":true,"e":"正确。均值同加 a、同乘 k；标准差只受乘法缩放影响，平移不改变离散程度。"},{"id":"j41","tag":"回归相关","source":"补充","q":"相关系数 r=0，说明两个变量之间一定没有任何关系。","a":false,"e":"错误。r=0 只说明没有线性相关，仍可能存在曲线（非线性）关系；也可能受极端值或取值范围影响。"},{"id":"j42","tag":"回归相关","source":"A卷/补充","q":"经检验，x 和 y 之间的线性相关关系显著，可用其回归方程在一定范围内预测 y 值。","a":true,"e":"正确。相关/回归关系显著时可利用回归方程作估计和预测，但预测一般限于自变量原有取值范围，不能任意外推。"},{"id":"j43","tag":"回归相关","source":"补充","q":"相关显著就说明 x 一定是 y 的原因，二者存在因果关系。","a":false,"e":"错误。相关只说明两变量共同变化的密切程度，不能确定因果方向；因果关系的判断要依靠专业知识和试验设计。"},{"id":"j44","tag":"回归相关","source":"补充","q":"一元线性回归的最小二乘估计使残差平方和 Σ(y−ŷ)² 达到最小，回归直线必经过点 (x̄,ȳ)。","a":true,"e":"正确。最小二乘法以残差平方和最小为准则；由正规方程可得回归直线经过自变量均数和依变量均数构成的点。"},{"id":"j45","tag":"回归相关","source":"补充","q":"回归方程可以安全地用于自变量原观测范围以外的任意外推预测。","a":false,"e":"错误。超出原数据范围后，变量间的线性关系可能不成立，外推预测风险很大；只能在原自变量取值范围内预测。"},{"id":"j46","tag":"回归相关","source":"补充","q":"一元线性回归中，决定系数 R²=r²，表示回归方程能解释的 y 的总变异比例。","a":true,"e":"正确。R²=SSR/SST，范围 0～1；一元线性回归中等于样本相关系数 r 的平方。如 R²=0.81，说明回归可解释 81% 的变异。"},{"id":"j47","tag":"回归相关","source":"补充","q":"一元线性回归中，回归系数 b 的 t 检验与回归方程的 F 检验是等价的。","a":true,"e":"正确。原假设均为斜率/回归关系为 0，二者统计量满足 F=t²，结论一致（单侧 t 对应于 F 检验）。"},{"id":"j48","tag":"假设检验","source":"补充","q":"在假设检验中，犯Ⅰ型错误的概率就是显著性水平 α，检验效能等于 1−β。","a":true,"e":"正确。Ⅰ型错误概率 α=P(拒绝 H0|H0 为真)；Ⅱ型错误概率 β；检验效能=1−β=P(拒绝 H0|H0 为假)。"},{"id":"j49","tag":"描述统计","source":"补充","q":"样本量 n 越大，样本平均数的标准误越小，用 x̄ 估计 μ 越精确。","a":true,"e":"正确。σ_x̄=σ/√n（或 s/√n），SE 与 √n 成反比；增大样本量可减小抽样误差、提高估计精确性。"},{"id":"j50","tag":"描述统计","source":"补充","q":"比较身高（cm）和体重（kg）哪一组数据的变异更大，应直接比较标准差。","a":false,"e":"错误。两变量单位不同，不能直接用标准差比较；应计算变异系数 CV=s/x̄×100% 后再比较变异程度。"}],"mcq":[{"id":"q01","tag":"资料类型","source":"期末题库/期中","q":"下列变量中属于非连续性变量的是（ ）。","opts":["身高","体重","血型","血压"],"a":2,"e":"血型是类别属性（质量性状），只能分类计数，属于非连续性变量；身高、体重、血压都是计量的连续型变量。"},{"id":"q02","tag":"统计图","source":"期末题库/期中","q":"对某鱼塘不同年龄鱼的尾数进行统计分析，最适合用（ ）图表示。","opts":["条形图","直方图","多边形图","折线图"],"a":0,"e":"不同年龄组鱼的尾数是计数资料（离散组别），比较各类别频数用条形图；直方图、多边形图用于连续计量资料的频数分布。"},{"id":"q03","tag":"描述统计","source":"期末题库/期中","q":"关于平均数，下列说法正确的是（ ）。","opts":["正态分布的算术平均数与几何平均数相等","正态分布的算术平均数与中位数相等","正态分布的中位数与几何平均数相等","正态分布的算术平均数、中位数、几何平均数均相等"],"a":1,"e":"正态分布左右对称、单峰，算术平均数=中位数=众数；几何平均数不等于算术平均数（除非所有值相等）。"},{"id":"q04","tag":"描述统计","source":"期末题库/期中","q":"如果对各观测值都加上一个常数 a，其标准差（ ）。","opts":["扩大 √a 倍","扩大 a 倍","扩大 a² 倍","不变"],"a":3,"e":"所有观测值同加常数 a，平均数也加 a，离均差 x−x̄ 不变，因此方差和标准差都不变。"},{"id":"q05","tag":"描述统计","source":"期末题库/A卷","q":"比较大学生和幼儿园孩子身高的变异程度，应采用的指标是（ ）。","opts":["标准差","方差","变异系数","平均数"],"a":2,"e":"两组身高均数相差悬殊（年龄差异大），直接比较标准差或方差不合理，应使用相对变异指标变异系数 CV=s/x̄×100%。"},{"id":"q06","tag":"统计推断","source":"期中","q":"下列数值中属于总体参数的是（ ）。","opts":["x̄","μ","s","s²"],"a":1,"e":"μ 是总体均数，是描述总体特征的参数；x̄、s、s² 都是由样本计算的统计量。"},{"id":"q07","tag":"资料类型","source":"补充（改自题库）","q":"下面一组数据中属于计量资料的是（ ）。","opts":["产品合格数","抽样的样品数","治愈人数","植株高度（cm）"],"a":3,"e":"植株高度是测量得到的连续数值，属于计量资料；其他三项都是计数得到的人数或个数。"},{"id":"q08","tag":"描述统计","source":"期中","q":"变异系数是衡量样本资料（ ）程度的统计量。","opts":["变异","同一","集中","分布"],"a":0,"e":"变异系数由标准差除以均数得到，衡量资料的相对变异（离散）程度。"},{"id":"q09","tag":"假设检验","source":"期中","q":"当样本容量 n<30 且总体方差 σ² 未知时，平均数的检验方法一般是（ ）。","opts":["t 检验","u 检验","F 检验","χ² 检验"],"a":0,"e":"总体方差未知、小样本且总体近似正态时，样本均数服从 t 分布，用 t 检验；若总体方差不齐等还需具体处理。"},{"id":"q10","tag":"假设检验","source":"期中","q":"两样本方差的同质性检验用（ ）。","opts":["t 检验","u 检验","F 检验","χ² 检验"],"a":2,"e":"比较两个正态总体方差是否齐性用 F 检验：F=s₁²/s₂²（通常取较大方差作分子），df₁=n₁−1、df₂=n₂−1。"},{"id":"q11","tag":"概率","source":"期末题库","q":"一批种蛋的孵化率为 80%，同时用 2 枚种蛋进行孵化，则至少有一枚能孵化出小鸡的概率为（ ）。","opts":["0.96","0.64","0.80","0.90"],"a":0,"e":"两枚都不孵化的概率=(1−0.8)²=0.04；至少一枚孵化=1−0.04=0.96。"},{"id":"q12","tag":"概率分布","source":"期末题库","q":"关于泊松分布参数 λ，下列说法错误的是（ ）。","opts":["μ=λ","σ²=λ","σ=λ","λ=np（作为二项分布的极限情形）"],"a":2,"e":"泊松分布的均数 μ=λ、方差 σ²=λ，所以标准差 σ=√λ，不是 σ=λ。二项分布 n 大 p 小且 np 适中时可用泊松近似。"},{"id":"q13","tag":"概率分布","source":"期末题库","q":"设 X~N(225,25)，以 n=100 抽样，样本平均数的标准误为（ ）。","opts":["1.5","0.5","0.25","2.25"],"a":1,"e":"N(μ,σ²) 中 σ²=25，σ=5；x̄ 的标准误 σ_x̄=σ/√n=5/10=0.5。"},{"id":"q14","tag":"概率分布","source":"期末题库","q":"正态分布曲线由 μ 和 σ 决定，μ 相同时，σ 取（ ）时曲线展开程度最大、最矮宽。","opts":["0.5","1","2","3"],"a":3,"e":"σ 越大，数据越分散，正态曲线越矮宽；四个选项中 σ=3 最大。"},{"id":"q15","tag":"概率分布","source":"期末题库","q":"t 分布、F 分布的取值区间分别为（ ）。","opts":["(−∞,+∞)；[0,+∞)","(−∞,+∞)；(−∞,+∞)","[0,+∞)；[0,+∞)","[0,+∞)；(−∞,+∞)"],"a":0,"e":"t 分布关于 0 对称，取值(−∞,+∞)；F 统计量是均方之比，非负，取值[0,+∞)。"},{"id":"q16","tag":"假设检验","source":"期末题库","q":"两样本均数比较时，在其他条件相同时，以下列哪个检验水平对应的犯Ⅱ型错误概率最小？（ ）","opts":["α=0.20","α=0.10","α=0.05","α=0.01"],"a":0,"e":"在样本量固定时，α 越大，β 越小（两者此消彼长）；α=0.20 时犯Ⅱ型错误概率 β 最小，但Ⅰ型错误风险最大。"},{"id":"q17","tag":"回归相关","source":"题库","q":"有 10 对数据并呈线性回归关系，其总自由度、回归自由度和残差自由度分别是（ ）。","opts":["9、1 和 8","1、8 和 9","8、1 和 9","9、8 和 1"],"a":0,"e":"一元线性回归 n=10：总自由度 n−1=9，回归自由度 1（一个自变量），残差自由度 n−2=8，且 9=1+8。"},{"id":"q18","tag":"回归相关","source":"A卷/题库","q":"已知回归方程的决定系数（拟合优度）R²=0.81，则相关系数的绝对值为（ ）。","opts":["0.6561","0.59","0.9","8.1"],"a":2,"e":"一元线性回归中 R²=r²，所以 |r|=√0.81=0.9；仅凭 R² 不能确定 r 的正负号。"},{"id":"q19","tag":"描述统计","source":"A卷","q":"一个数 15 的离均差是 2，则该组数据的平均数是（ ）。","opts":["15","13","10","2"],"a":1,"e":"离均差 x−x̄=2，所以 x̄=15−2=13。"},{"id":"q20","tag":"卡方检验","source":"A卷/期末题库","q":"对总合计数 n=500 的 5 个样本资料做适合性检验（只检验频数分布是否符合给定比例，不估计参数），自由度为（ ）。","opts":["499","496","1","4"],"a":3,"e":"适合性检验 df=组数−1（若不需由样本估计参数）；k=5，df=5−1=4。若估计了 m 个参数则 df=k−1−m。"},{"id":"q21","tag":"卡方检验","source":"A卷/期末题库","q":"χ² 检验时，如果 χ²>χ²0.01，则表示（ ）。","opts":["应接受 H0，否定 HA，P<0.01","应接受 H0，否定 HA，P>0.01","应否定 H0，接受 HA，P<0.01","应否定 H0，接受 HA，P>0.01"],"a":2,"e":"χ² 检验为右尾检验，实得 χ² 大于 α=0.01 的上侧临界值，说明 P<0.01，差异极显著，拒绝 H0、接受 HA。"},{"id":"q22","tag":"方差分析","source":"期末题库","q":"方差分析中已知总自由度是 15，组间自由度是 3，组内自由度是（ ）。","opts":["18","12","10","5"],"a":1,"e":"总自由度=组间自由度+组内自由度，所以组内自由度=15−3=12。"},{"id":"q23","tag":"假设检验","source":"题库","q":"生物统计中 t 检验常用于检验（ ）。","opts":["两均数（两总体均数）是否有显著差异","两个个体数值是否有差异","两个总体方差是否相等","多组均数是否有显著差异"],"a":0,"e":"t 检验常用于一个或两个样本均数与总体/两组样本均数的差异显著性比较；多组均数比较用方差分析。"},{"id":"q24","tag":"描述统计","source":"题库","q":"一组数据有 9 个样本，样本标准差 s=0.96，则样本平均数的标准误为（ ）。","opts":["0.11","8.64","2.88","0.32"],"a":3,"e":"估计标准误 s_x̄=s/√n=0.96/√9=0.96/3=0.32。"},{"id":"q25","tag":"回归相关","source":"题库","q":"相关系数显著性检验常用的方法是（ ）。","opts":["t 检验和 u 检验","t 检验和 χ² 检验","t 检验和 F 检验","F 检验和 χ² 检验"],"a":2,"e":"一元线性相关/回归中，对总体相关系数 ρ=0 或回归系数 β=0 的检验可用 t 检验（df=n−2）或等价 F 检验，F=t²，结论一致。"},{"id":"q26","tag":"方差分析","source":"题库","q":"多重比较是对各处理的（ ）间进行两两差异显著性检验的方法。","opts":["统计数","变数","F 值","平均数"],"a":3,"e":"多重比较是在方差分析 F 显著后，对各处理平均数进行两两比较，判断哪些处理间差异显著。"},{"id":"q27","tag":"卡方检验","source":"期末题库","q":"在遗传学上，检验杂交后代实际分离比例是否符合理论分离比例（如 9:3:3:1），应采用（ ）。","opts":["独立性检验","适合性检验","方差分析","同质性检验"],"a":1,"e":"观测次数与理论次数是否符合某一理论比例，用 χ² 适合性检验（拟合优度检验）。"},{"id":"q28","tag":"方差分析","source":"期末题库","q":"单因素方差分析中，若各处理均数都相等，则组间均方 MSA 与组内均方 MSE 的关系是（ ）。","opts":["MSA 远大于 MSE","MSA 与 MSE 都只估计随机误差，F 接近 1","MSE 一定为 0","MSA 一定小于 MSE"],"a":1,"e":"H0 为真时，组间均方与组内均方都只包含随机误差，其比值 F=MSA/MSE 在 1 附近波动；F 过大才拒绝 H0。"},{"id":"q29","tag":"假设检验","source":"题库","q":"第一类错误是下列哪一种概率（ ）。","opts":["P(接受 H0 | H0 为假)","P(否定 H0 | H0 为假)","P(接受 H0 | H0 为真)","P(否定 H0 | H0 为真)"],"a":3,"e":"第一类错误是弃真：H0 为真却被拒绝，其条件概率为 α=P(拒绝 H0 | H0 为真)。"},{"id":"q30","tag":"回归相关","source":"补充","q":"一元线性回归中，若回归系数 b>0 且检验显著，则说明（ ）。","opts":["x 增大时 y 平均增大，二者存在显著正线性关系","x 增大时 y 平均减小","x 与 y 没有关系","y 的变化一定完全由 x 引起"],"a":0,"e":"b>0 表示回归直线斜率为正，x 增加一个单位 y 平均增加 b 个单位；检验显著说明线性关系不是仅由抽样误差造成，但不等于因果。"}],"worked":[{"id":"w01","type":"简答","tag":"绪论/描述统计","priority":1,"source":"综合题","title":"小概率原理是什么？算术平均数有哪两条重要性质？","prompt":"何谓“小概率原理”？算术平均数有两条重要的性质，是什么？","html":"<p><b>小概率原理：</b>概率很小的事件在一次试验中几乎不可能发生。若假定 H0 成立时，某事件发生的概率很小，而在一次抽样中它竟发生了，就有理由怀疑 H0 不成立，从而拒绝 H0。它是假设检验的基本依据（α 常取 0.05、0.01）。</p><p><b>算术平均数的性质：</b></p><ol><li>各观测值与平均数之差（离均差）的总和等于 0：Σ(x−x̄)=0。</li><li>各观测值对平均数的离均差平方和最小：Σ(x−x̄)² ≤ Σ(x−a)²（a 为任意常数）。</li></ol>","key":"小概率→怀疑/拒绝H0；离均差和0、平方和最小"},{"id":"w02","type":"简答","tag":"绪论","priority":1,"source":"2019-20 A卷 Q1","title":"简述变量的类型及其特点。","prompt":"简述变量的类型及其特点。","html":"<p>按变量的性质可分为：</p><ol><li><b>数量变量（定量变量）</b>：表现为数值大小。<ul><li><b>连续变量</b>：在区间内可取任意值，由测量得到，如身高、体重、产量。</li><li><b>离散变量</b>：只能取整数或有限个数值，由计数得到，如个数、株数、穗数、治愈人数。</li></ul></li><li><b>质量变量（定性变量）</b>：只能分类或排序，表现为属性、类别，如血型、毛色、是否患病、风险等级。</li></ol><p>与资料对应：数量变量对应数量性状资料（计量/计数资料）；质量变量对应质量性状资料。</p>","key":"数量变量（连续/离散）＋质量变量（分类/等级）"},{"id":"w03","type":"简答","tag":"描述统计","priority":1,"source":"2019-20 A卷 Q2","title":"简述特征数的功能及其类型。","prompt":"简述特征数的功能及其类型。","html":"<p><b>功能：</b>用少量统计数概括一组资料的分布特征，便于比较、推断和解释。主要反映三方面：</p><ol><li><b>集中性</b>：表示数据中心位置。算术平均数、几何平均数、中位数、众数。</li><li><b>离散性（变异性）</b>：表示数据的分散程度。极差、方差、标准差、变异系数（四分位差等也可描述离散性）。</li><li><b>分布形状</b>：偏度（偏斜方向和程度）、峰度（尖峭或扁平程度）。</li></ol><p>注：标准误衡量的是样本均数抽样分布的波动，属于统计推断中的抽样误差指标，不应当作原始资料的特征数。</p>","key":"集中性、离散性、分布形状（偏度/峰度）"},{"id":"w04","type":"简答","tag":"统计推断","priority":1,"source":"2019-20 A卷 Q3","title":"统计推断的主要内容，以及假设检验的基本步骤。","prompt":"简述统计推断的主要内容，以及假设检验的基本步骤。","html":"<p><b>统计推断的主要内容：</b>参数估计（点估计、区间估计）和假设检验。</p><p><b>假设检验的基本步骤：</b></p><ol><li><b>提出假设：</b>原假设 H0（通常表示无差异/无效）和备择假设 HA（有差异/有方向）。</li><li><b>选定显著性水平 α</b>（常用 0.05 或 0.01）。</li><li><b>选择检验统计量并计算：</b>在 H0 成立条件下，根据资料类型和条件选择 u、t、F 或 χ²，算出统计量及对应 P 值。</li><li><b>作出推断：</b>P≤α（统计量落入拒绝域）则拒绝 H0、接受 HA，差异显著；P>α 则不拒绝 H0。最后结合专业知识解释结论。</li></ol>","key":"参数估计＋假设检验；提假设→定α→算统计量/P→比较→结论"},{"id":"w05","type":"简答","tag":"方差分析","priority":1,"source":"2019-20 A卷 Q4","title":"简述方差分析的功能及其条件。","prompt":"简述方差分析的功能及其条件。","html":"<p><b>功能：</b>把全部观测值的总变异分解为处理（组间）变异和随机误差（组内）变异，通过 F=MS组间/MS误差 检验多个处理总体均数是否相等；F 显著后还可进行多重比较。</p><p><b>基本条件：</b></p><ol><li>各处理观测相互独立；</li><li>各处理所来自的总体服从正态分布；</li><li>各处理总体方差相等（方差齐性/同质性）；</li><li>效应可加（可加性）。</li></ol><p>不满足时可作数据转换（平方根、对数、反正弦等）或采用非参数检验。</p>","key":"分解总变异，F检验多组均数；独立、正态、方差齐、可加"},{"id":"w06","type":"简答","tag":"回归相关","priority":1,"source":"2019-20 A卷 Q5","title":"结合一元线性回归模型 y=a+bx 简述各变量名称及功能。","prompt":"结合一元线性回归模型 y=a+bx 简述各变量名称及其功能。","html":"<ul><li><b>x：自变量（原因变量、预报因子）</b>，可独立观测或控制；<b>y：依变量（因变量、预报对象）</b>，随 x 变化。</li><li><b>a：回归截距</b>，x=0 时 y 的估计值，表示回归直线在 y 轴上的截距（基线）。</li><li><b>b：回归系数（斜率）</b>，x 每增加一个单位，y 平均增加（b>0）或减少（b<0）的数量。</li><li>ŷ=a+bx 是 y 的条件平均数的估计；一般应写成 ŷ=a+bx，严格模型还可加随机误差项 ε：y=a+bx+ε。</li></ul><p>a、b 通常用最小二乘法使残差平方和最小来估计。</p>","key":"x自变量，y依变量；a截距/基线，b斜率/边际变化；最小二乘"},{"id":"w07","type":"简答","tag":"试验设计","priority":1,"source":"2019-20 A卷 Q6","title":"简述试验设计的基本原则和常见试验设计类型。","prompt":"简述试验设计的基本原则和常见的试验设计类型。","html":"<p><b>三大基本原则：</b></p><ol><li><b>重复：</b>同一处理在多个试验单位上实施，用以估计和降低随机误差、提高估计精度。</li><li><b>随机化：</b>试验单位分配和各处理排列随机，避免主观偏向和系统误差。</li><li><b>局部控制：</b>把环境条件相近的试验单位划成区组，使处理间比较在较一致条件下进行，降低试验误差。</li></ol><p><b>常见设计类型：</b>完全随机设计、随机区组（完全随机区组）设计、拉丁方设计、裂区设计、正交设计等；还有两因素/多因素析因设计。</p>","key":"重复、随机化、局部控制；完全随机、随机区组、拉丁方、裂区、正交"},{"id":"w08","type":"计算","tag":"描述统计","priority":2,"source":"综合题","title":"5 只山羊产绒量的样本标准差。","prompt":"5 只山羊产绒量为 450、450、500、550、550（g），计算样本标准差。","html":"<p><b>步骤：</b>n=5，x̄=(450+450+500+550+550)/5=2500/5=<b>500 g</b>。</p><p>离均差为 −50、−50、0、50、50；离均差平方和 SS=(−50)²+(−50)²+0²+50²+50²=<b>10000</b>。</p><p>样本方差 s²=SS/(n−1)=10000/4=<b>2500 g²</b>；样本标准差 s=√2500=<b>50 g</b>。</p><p><b>注意：</b>分母是 n−1=4，不是 n=5。</p>","key":"SS=10000；s²=2500；s=50 g"},{"id":"w09","type":"计算","tag":"概率分布","priority":2,"source":"综合题","title":"期望收益：农场主该不该买保险？","prompt":"无洪水时获利 20000 元，发洪水时损失 12000 元；发洪水概率 0.4、不发洪水概率 0.6。每年交保费 1000 元，洪灾损失由保险补偿。问该不该买保险？","html":"<p><b>不投保的期望收益：</b>E=20000×0.6+(−12000)×0.4=12000−4800=<b>7200 元</b>。</p><p><b>投保后的期望收益：</b>不发洪水时净得 20000−1000=19000；发洪水时损失由保险补偿，只损失保费 1000 元。<br>E=(20000−1000)×0.6+(−1000)×0.4=11400−400=<b>11000 元</b>。</p><p>投保后的期望收益 11000 元高于不投保的 7200 元，所以<b>应该买保险</b>。</p>","key":"不买 E=7200；买后 E=11000；风险厌恶/期望收益更高→买"},{"id":"w10","type":"计算","tag":"描述统计","priority":1,"source":"2019-20 A卷 计算1","title":"10 名同学身高的极差、平均数和标准差。","prompt":"10 名同学身高（m）：1.60，1.65，1.63，1.72，1.68，1.60，1.62，1.67，1.70，1.65。计算极差、平均数和标准差。","html":"<p><b>① 极差：</b>R=max−min=1.72−1.60=<b>0.12 m</b>（12 cm）。</p><p><b>② 平均数：</b>Σx=16.52，n=10，x̄=16.52/10=<b>1.652 m</b>（165.2 cm）。</p><p><b>③ 样本标准差：</b>先求离均差平方和 SS=Σ(x−x̄)²≈<b>0.01496 m²</b>；<br>s²=SS/(n−1)=0.01496/9≈0.0016622 m²；<br>s=√s²≈<b>0.04077 m</b>≈4.08 cm。</p><p>结论：平均身高约 165.2 cm，个体间标准差约 4.08 cm。</p>","key":"R=0.12 m；x̄=1.652 m；SS=0.01496；s²≈0.001662；s≈0.04077 m"},{"id":"w11","type":"计算","tag":"描述统计","priority":1,"source":"期中 计算1","title":"用变异系数比较两组数据的变异程度。","prompt":"6 只中年大鼠谷丙转氨酶 X₁（μ/L）：38.5，36.0，41.1，39.1，43.2，64.8；白蛋白 X₂（g/L）：28.0，26.0，30.0，24.0，28.0，30.0。选用合适指标比较两组变异程度。","html":"<p>两组单位不同、均数也不同，应比较<b>变异系数 CV=s/x̄×100%</b>。</p><p><b>X₁：</b>n=6，Σx=262.7，x̄₁=262.7/6≈<b>43.7833</b>；SS₁≈559.6683，s₁²=559.6683/5≈111.9337，s₁≈<b>10.5799</b>；<br>CV₁=10.5799/43.7833×100%≈<b>24.16%</b>。</p><p><b>X₂：</b>Σx=166，x̄₂=166/6≈<b>27.6667</b>；SS₂≈27.3333，s₂²=27.3333/5≈5.4667，s₂≈<b>2.3381</b>；<br>CV₂=2.3381/27.6667×100%≈<b>8.45%</b>。</p><p>CV₁=24.16%>CV₂=8.45%，所以<b>谷丙转氨酶 X₁ 的相对变异程度更大</b>。（原手写答案里 s₂≈2.65 有误，按 n−1 计算应为 2.3381。）</p>","key":"CV₁≈24.16%>CV₂≈8.45%，X₁变异更大；分母n−1"},{"id":"w12","type":"计算","tag":"假设检验","priority":1,"source":"复习题 计算题","title":"包装机是否正常：正态总体 σ 已知的 u 检验。","prompt":"包装机额定每袋净重 0.5 kg，长期经验知 σ=0.015 kg 且称重服从正态分布。某天抽 9 袋，平均 0.511 kg。问这天包装机工作是否正常？（α=0.05）","html":"<p><b>① 假设：</b>H0：μ=μ0=0.5 kg（工作正常）；HA：μ≠0.5 kg（双侧）。α=0.05。</p><p><b>② 标准误：</b>σ_x̄=σ/√n=0.015/√9=0.015/3=<b>0.005 kg</b>。</p><p><b>③ 统计量：</b>u=(x̄−μ0)/σ_x̄=(0.511−0.5)/0.005=0.011/0.005=<b>2.2</b>。</p><p><b>④ 临界值与判断：</b>双侧 u0.05=1.96，|u|=2.2>1.96（等价 P≈0.0278<0.05），落入拒绝域，拒绝 H0、接受 HA。</p><p><b>结论：</b>该天包装机平均袋重与额定标准差异显著，机器工作不正常，需要检查调整。</p>","key":"σ_x̄=0.005；u=2.2>1.96；拒绝H0，机器异常"},{"id":"w13","type":"计算","tag":"假设检验","priority":1,"source":"2019-20 A卷 计算3","title":"养殖技术是否促进鱼体长：单样本 t 检验。","prompt":"某鱼原多年平均体长 20 cm。新技术后同期采 10 条，平均体长 23 cm，标准差 2.5 cm。判断该技术对体长是否有明显促进作用（α=0.05）。已知 t₁₀,0.05=2.228，t₉,0.05=2.262。","html":"<p><b>① 假设：</b>H0：μ≤20 cm（技术无促进作用）；HA：μ>20 cm（有促进作用），单侧；也常按双侧 μ≠20 检验，本题两种都拒绝。α=0.05。</p><p><b>② 统计量：</b>s_x̄=s/√n=2.5/√10≈0.79057；<br>t=(x̄−μ0)/s_x̄=(23−20)/0.79057≈<b>3.795</b>，df=n−1=9。</p><p><b>③ 判断：</b>双侧临界值 t₉,0.05=2.262（单侧 α=0.05 的临界值更小，t₉,0.05≈1.833）；实得 t=3.795>2.262（等价 P≈0.004<0.05），拒绝 H0。</p><p><b>结论：</b>新技术养殖的鱼平均体长显著大于 20 cm，说明该技术对鱼体长有明显促进作用。</p>","key":"SE=0.7906；t=3.795>2.262(df=9)；拒绝H0，显著增加"},{"id":"w14","type":"计算","tag":"卡方检验","priority":1,"source":"2019-20 A卷 计算2","title":"豌豆 F₂ 分离比是否符合 9∶3∶3∶1：χ² 适合性检验。","prompt":"360 粒 F₂ 豌豆中黄圆 192、黄皱 78、绿圆 72、绿皱 18。检验是否符合孟德尔 9∶3∶3∶1（α=0.05，χ²₃,₀.₀₅=7.81）。","html":"<p><b>① 假设：</b>H0：F₂ 四种表型符合 9∶3∶3∶1；HA：不符合。α=0.05。</p><p><b>② 理论数：</b>总数 n=360，按 9/16、3/16、3/16、1/16：<br>T=(202.5，67.5，67.5，22.5)。</p><p><b>③ χ²：</b></p><p>χ²=Σ(O−T)²/T<br>=(192−202.5)²/202.5+(78−67.5)²/67.5+(72−67.5)²/67.5+(18−22.5)²/22.5<br>=0.5444+1.6333+0.3000+0.9000≈<b>3.378</b>。</p><p><b>④ 自由度与判断：</b>df=k−1=4−1=3；χ²=3.378<χ²₃,₀.₀₅=7.81（P>0.05），不拒绝 H0。</p><p><b>结论：</b>实际分离比与 9∶3∶3∶1 无显著差异，符合孟德尔两对相对性状独立分配的遗传规律。</p>","key":"T=202.5/67.5/67.5/22.5；χ²≈3.378<7.81(df=3)；不拒绝H0，符合"},{"id":"w15","type":"计算","tag":"假设检验","priority":1,"source":"期中 计算2","title":"中药治疗前后血红蛋白变化：配对 t 检验。","prompt":"7 例患者治疗前后血红蛋白（g/L）：治疗前 65,75,50,76,65,72,68；治疗后 82,112,125,85,80,105,128。检验治疗前后差别是否显著（α=0.05）。","html":"<p><b>① 配对差值 d=治疗后−治疗前：</b>17、37、75、9、15、33、60。n=7。</p><p><b>② 差值均数与标准差：</b>Σd=246，d̄=246/7≈<b>35.1429 g/L</b>；<br>SS_d=Σ(d−d̄)²≈3632.857；s_d²=3632.857/(7−1)≈605.476；s_d≈<b>24.6064 g/L</b>。</p><p><b>③ 配对 t：</b>s_d̄=s_d/√n=24.6064/√7≈9.30035；<br>t=(d̄−0)/s_d̄=35.1429/9.30035≈<b>3.779</b>，df=n−1=6。</p><p><b>④ 判断：</b>双侧 t₀.₀₅,₆≈2.447；实得 t=3.779>2.447（甚至 >t₀.₀₁,₆≈3.707，P<0.01），拒绝 H0：μd=0。</p><p><b>结论：</b>该中药治疗前后血红蛋白含量差异极显著，治疗后平均升高约 35.14 g/L。</p><p><b>易错：</b>配对设计要用差值做单样本 t 检验，自由度 n−1=6，不是成组 t 检验的 n₁+n₂−2=12。</p>","key":"差值均值35.1429；sd≈24.6064；SE≈9.300；t≈3.779(df=6)>2.447；显著升高"},{"id":"w16","type":"计算","tag":"回归相关","priority":1,"source":"复习题 计算题","title":"胰岛素剂量与血糖减少量的一元线性回归。","prompt":"10 只大鼠注射胰岛素 A 剂量 x：0.20,0.25,0.30,0.35,0.40,0.45,0.50,0.55,0.60,0.65；血糖减少量 y：28,34,35,44,47,50,54,56,65,66。建立 y 对 x 的直线回归方程并检验回归关系。","html":"<p><b>① 基本量：</b>n=10，x̄=0.425，ȳ=47.9；<br>Lxx=Σ(x−x̄)²=0.20625；Lyy=Σ(y−ȳ)²=1498.9；Lxy=Σ(x−x̄)(y−ȳ)=17.425。</p><p><b>② 回归系数与截距：</b><br>b=Lxy/Lxx=17.425/0.20625≈<b>84.4848</b>；<br>a=ȳ−bx̄=47.9−84.4848×0.425≈<b>11.9939</b>；<br>回归方程：<b>ŷ=11.9939+84.4848x</b>。b>0 表示剂量每增加 0.01 单位，血糖减少量平均增加约0.8448。</p><p><b>③ 平方和分解：</b>SST=Lyy=1498.9；SSR=b·Lxy≈1472.1485；SSE=SST−SSR≈26.7515。</p><p><b>④ 回归方差分析与检验：</b></p><table class='mini-table'><tr><th>变异来源</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr><tr><td>回归</td><td>1</td><td>1472.1485</td><td>1472.1485</td><td>440.24</td></tr><tr><td>残差</td><td>8</td><td>26.7515</td><td>3.3439</td><td></td></tr><tr><td>总变异</td><td>9</td><td>1498.9</td><td></td><td></td></tr></table><p>F=MSR/MSE≈440.24>F₀.₀₁(1,8)≈11.26，P<0.01，回归关系极显著。b 的 t 检验：t=b/s_b≈20.98，df=8，结论与 F 检验一致。</p><p><b>⑤ 拟合优度：</b>r=Lxy/√(Lxx·Lyy)≈0.9910；R²=SSR/SST≈<b>0.9822</b>，回归可解释 98.22% 的变异；估计标准误 s_{y·x}=√MSE≈1.8286。</p>","key":"b≈84.4848，a≈11.9939；ŷ=11.9939+84.4848x；R²≈0.9822，F≈440.24，P<0.01"},{"id":"w17","type":"应用","tag":"方差分析","priority":1,"source":"典型示例（自编）","title":"单因素方差分析全流程：ANOVA 表＋显著性字母＋结论。","prompt":"比较三种肥料下作物产量（kg/区）。A：12,14,13,15,13；B：13,15,14,16,14；C：18,20,19,17,20。作单因素方差分析、列方差分析表、作多重比较并在柱状图上标显著性。","html":"<p><b>① 假设：</b>H0：μA=μB=μC；HA：三个总体均数不全相等。α=0.05。</p><p><b>② 各组：</b></p><table class='mini-table'><tr><th>组</th><th>n</th><th>Σx</th><th>均数</th><th>s</th><th>组内SS</th></tr><tr><td>A</td><td>5</td><td>67</td><td>13.4</td><td>1.1402</td><td>5.2</td></tr><tr><td>B</td><td>5</td><td>72</td><td>14.4</td><td>1.1402</td><td>5.2</td></tr><tr><td>C</td><td>5</td><td>94</td><td>18.8</td><td>1.3038</td><td>6.8</td></tr></table><p>总均数 x̄=15.5333，N=15，k=3。</p><p><b>③ 平方和与自由度：</b><br>SSA=Σnᵢ(x̄ᵢ−x̄)²=82.5333；SSE=Σ组内SS=17.2；SST=99.7333。<br>dfA=k−1=2；dfE=N−k=15−3=12；dfT=N−1=14。</p><p><b>④ 方差分析表：</b></p><table class='mini-table'><tr><th>变异来源</th><th>SS</th><th>df</th><th>MS</th><th>F</th></tr><tr><td>组间（肥料）</td><td>82.5333</td><td>2</td><td>41.2667</td><td><b>28.79</b></td></tr><tr><td>组内（误差）</td><td>17.2</td><td>12</td><td>1.4333</td><td></td></tr><tr><td>总变异</td><td>99.7333</td><td>14</td><td></td><td></td></tr></table><p>F=41.2667/1.4333≈<b>28.79</b>；F₀.₀₅(2,12)=3.89，F₀.₀₁(2,12)=6.93；F>6.93，P<0.01，拒绝 H0，三种肥料平均产量不全相等，差异极显著。</p><p><b>⑤ 多重比较（LSD，α=0.05）：</b><br>LSD=t₀.₀₂₅,₁₂·√[MSE(1/nA+1/nB)]=2.1788×√(1.4333×0.4)≈<b>1.65</b>。<br>|C−B|=4.4>1.65（显著）；|C−A|=5.4>1.65（显著）；|B−A|=1.0<1.65（不显著）。<br>显著性字母：<b>C a；B b；A b</b>（共享字母表示差异不显著）。</p><p><b>⑥ 图表：</b>柱状图高度为均数（可加标准差误差线），柱顶标显著性字母；箱线图显示C组整体最高，A、B两组分布重叠。可切到“统计实验室→单因素方差分析”用同样数据实时绘图。</p><p><b>⑦ 结论：</b>三种肥料对产量有极显著影响；肥料 C 的平均产量最高（18.8），显著高于 A（13.4）和 B（14.4）；A、B 之间差异不显著。生产上优先选 C。</p>","key":"F=28.79>6.93(P<0.01)；SSA82.533/SSE17.2；C a、B b、A b；C最高"},{"id":"w18","type":"计算","tag":"概率分布","priority":2,"source":"典型示例（自编）","title":"正态分布查表：X~N(8,4)，求 P(X<10) 等。","prompt":"已知随机变量 X~N(8,4)，求 P(X<10)、P(X>10)、P(6<X<10)。","html":"<p><b>先辨参数：</b>N(8,4) 中 μ=8，方差 σ²=4，所以标准差 σ=2（不是 σ=4）。</p><p><b>标准化：</b>u=(X−μ)/σ=(X−8)/2。</p><ol><li>P(X<10)=P(u<(10−8)/2=1)=Φ(1)=<b>0.8413</b>。</li><li>P(X>10)=1−P(X<10)=1−0.8413=<b>0.1587</b>。</li><li>P(6<X<10)=P(−1<u<1)=Φ(1)−Φ(−1)=2×0.8413−1=<b>0.6826</b>。</li></ol><p>可到“公式与查表→标准正态分布表”核对 Φ(1.00)=0.8413。</p>","key":"σ=2；u=(X−8)/2；P(X<10)=Φ(1)=0.8413；P(X>10)=0.1587；中间±1σ=0.6826"}],"formulas":[{"cat":"描述统计","name":"算术平均数","expr":"x̄ = Σxᵢ / n","note":"集中趋势；Σ(x−x̄)=0，离均差平方和最小。"},{"cat":"描述统计","name":"中位数","expr":"n 奇：x̄ₘ = x₍ₙ₊₁₎/₂；n 偶：x̄ₘ = [x₍ₙ/₂₎ + x₍ₙ/₂₊₁₎]/2","note":"先从小到大排序；抗极端值。"},{"cat":"描述统计","name":"样本方差与标准差","expr":"s² = Σ(x−x̄)²/(n−1) = [Σx²−(Σx)²/n]/(n−1)","note":"s=√s²；分母 n−1，s² 是 σ² 的无偏估计。"},{"cat":"描述统计","name":"极差","expr":"R = max(x) − min(x)","note":"受极端值影响大。"},{"cat":"描述统计","name":"平均数的标准误","expr":"σ_x̄ = σ/√n（σ 已知）；s_x̄ = s/√n（σ 未知，估计）","note":"反映抽样误差；n↑ → SE↓。"},{"cat":"描述统计","name":"变异系数","expr":"CV = s/x̄ × 100%","note":"相对变异量；比较单位或均数相差悬殊的资料。"},{"cat":"概率分布","name":"二项分布","expr":"P(X=x)=C(n,x)pˣqⁿ⁻ˣ，q=1−p","note":"μ=np，σ²=npq；参数 n、p。"},{"cat":"概率分布","name":"泊松分布","expr":"P(X=x)=e^(−λ)·λˣ/x!","note":"μ=σ²=λ；二项分布 n 大、p 小、λ=np 时的近似。"},{"cat":"概率分布","name":"正态分布标准化","expr":"u=(X−μ)/σ ~ N(0,1)","note":"φ(u) 对称；P(μ−σ<X<μ+σ)=0.6826，±2σ=0.9545，±3σ=0.9973。"},{"cat":"概率分布","name":"样本均数的抽样分布","expr":"x̄ ~ N(μ, σ²/n)（n 足够大时近似）","note":"中心极限定理；标准误 σ/√n。"},{"cat":"参数估计","name":"总体均数的置信区间","expr":"σ 已知：x̄ ± u_{α/2}·σ/√n；σ 未知：x̄ ± t_{α/2,df}·s/√n","note":"df=n−1；95% 双侧 u=1.96；置信度 1−α。"},{"cat":"假设检验","name":"单样本 u 检验（σ 已知）","expr":"u = (x̄−μ₀)/(σ/√n)","note":"H0：μ=μ₀；双侧 |u|≥u_{α/2} 或 P≤α 拒绝 H0。"},{"cat":"假设检验","name":"单样本 t 检验（σ 未知）","expr":"t = (x̄−μ₀)/(s/√n)，df=n−1","note":"总体近似正态；|t|≥t_{α/2,df} 拒绝 H0。"},{"cat":"假设检验","name":"配对 t 检验","expr":"dᵢ=xᵢ后−xᵢ前；t = (d̄−μd)/(s_d/√n)，df=n−1","note":"对差值做单样本 t 检验；μd 常取 0。"},{"cat":"假设检验","name":"独立两样本 t 检验（方差齐）","expr":"s_p²=[(n₁−1)s₁²+(n₂−1)s₂²]/(n₁+n₂−2)；t=(x̄₁−x̄₂)/√[s_p²(1/n₁+1/n₂)]","note":"df=n₁+n₂−2；先检验正态性和方差齐性。"},{"cat":"假设检验","name":"两样本方差齐性 F 检验","expr":"F = s₁²/s₂²（大方差作分子），df₁=n₁−1，df₂=n₂−1","note":"H0：σ₁²=σ₂²；双侧检验用 α/2 临界值或倒数关系。"},{"cat":"卡方检验","name":"χ² 适合性检验","expr":"χ²=Σ(Oᵢ−Tᵢ)²/Tᵢ，df=k−1−m（m 为估计参数个数）","note":"比较观测次数 O 与理论次数 T；如 9∶3∶3∶1 检验 df=3。"},{"cat":"卡方检验","name":"2×2 表 Yates 连续性矫正","expr":"χc²=Σ(|O−T|−0.5)²/T；或 χc²=n(|ad−bc|−n/2)²/[(a+b)(c+d)(a+c)(b+d)]","note":"df=1 时需连续性矫正；n<40 或 T<1 用 Fisher 精确检验。"},{"cat":"卡方检验","name":"R×C 列联表独立性检验","expr":"Tᵣc = (行合计×列合计)/总数；χ²=Σ(O−T)²/T","note":"df=(R−1)(C−1)；理论频数过小应合并或精确检验。"},{"cat":"方差分析","name":"单因素 ANOVA 平方和","expr":"SST=ΣᵢΣⱼ(xᵢⱼ−x̄)²；SSA=Σnᵢ(x̄ᵢ−x̄)²；SSE=SST−SSA","note":"SST 总变异；SSA 组间（处理）；SSE 组内（误差）。"},{"cat":"方差分析","name":"ANOVA 自由度与均方","expr":"dfA=k−1；dfE=N−k；dfT=N−1；MSA=SSA/dfA；MSE=SSE/dfE","note":"k 组数，N 总观测数。"},{"cat":"方差分析","name":"方差分析 F 统计量","expr":"F = MSA/MSE ~ F(dfA, dfE)","note":"H0：各总体均数相等；F≥Fα 拒绝 H0。F 显著后再做多重比较。"},{"cat":"方差分析","name":"LSD 最小显著差数","expr":"LSD = t_{α/2,dfE}·√[MSE(1/nᵢ+1/nⱼ)]","note":"|两均数之差|≥LSD 判为显著；两样本量相等时简化为 t·√(2MSE/n)。"},{"cat":"回归相关","name":"样本相关系数","expr":"r = Lxy / √(Lxx·Lyy)","note":"Lxy=Σ(x−x̄)(y−ȳ)，Lxx=Σ(x−x̄)²，Lyy=Σ(y−ȳ)²；−1≤r≤1。"},{"cat":"回归相关","name":"回归系数与截距","expr":"b = Lxy/Lxx；a = ȳ − b·x̄；ŷ = a+bx","note":"最小二乘估计；回归直线过 (x̄,ȳ)。"},{"cat":"回归相关","name":"回归平方和与残差平方和","expr":"SSR = b·Lxy = b²Lxx；SSE = SST − SSR = Lyy − b·Lxy","note":"SST=Lyy；SSR+SSE=SST。"},{"cat":"回归相关","name":"回归方差分析与决定系数","expr":"MSR=SSR/1；MSE=SSE/(n−2)；F=MSR/MSE；R²=SSR/SST=r²","note":"df：(1, n−2)；F 检验回归方程是否显著。"},{"cat":"回归相关","name":"估计标准误与斜率检验","expr":"s_{y·x}=√[SSE/(n−2)]；s_b=s_{y·x}/√Lxx；t_b=(b−0)/s_b，df=n−2","note":"t_b 与 F 检验等价；b 显著表示线性关系显著。"}]};
+/* 统计分布与数值计算：不依赖任何外部库，可离线运行。 */
+const MathStat = (() => {
+  function gammaLn(x) {
+    const cof = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    let y = x, tmp = x + 5.5;
+    tmp -= (x + 0.5) * Math.log(tmp);
+    let ser = 1.000000000190015;
+    for (let j = 0; j < 6; j++) ser += cof[j] / ++y;
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  }
+  function betacf(a, b, x) {
+    const MAXIT = 300, EPS = 3e-14, FPMIN = 1e-300;
+    let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+    if (Math.abs(d) < FPMIN) d = FPMIN;
+    d = 1 / d;
+    let h = d;
+    for (let m = 1; m <= MAXIT; m++) {
+      let m2 = 2 * m, aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1 / d; let del = d * c; h *= del;
+      if (Math.abs(del - 1) < EPS) break;
+    }
+    return h;
+  }
+  function betai(a, b, x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    const bt = Math.exp(gammaLn(a + b) - gammaLn(a) - gammaLn(b) + a * Math.log(x) + b * Math.log(1 - x));
+    if (x < (a + 1) / (a + b + 2)) return bt * betacf(a, b, x) / a;
+    return 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  function erf(x) {
+    const sign = x < 0 ? -1 : 1;
+    x = Math.abs(x);
+    const t = 1 / (1 + 0.3275911 * x);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return sign * y;
+  }
+  const normPdf = (z) => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+  const normCdf = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
+  // Peter Acklam 的反正态近似
+  function normInv(p) {
+    if (p <= 0) return -Infinity;
+    if (p >= 1) return Infinity;
+    const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+    const c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+    const pl = 0.02425, ph = 1 - pl;
+    let q, r;
+    if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    if (p > ph) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    q = p - 0.5; r = q * q;
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  }
+  function invCdf(target, cdf, lo, hi) {
+    let a = lo, b = hi;
+    for (let i = 0; i < 200 && cdf(a) > target && a > -1e12; i++) a = a * 2 - 1;
+    for (let i = 0; i < 200 && cdf(b) < target && b < 1e12; i++) b = b * 2 + 1;
+    for (let i = 0; i < 120; i++) { const m = (a + b) / 2; if (cdf(m) < target) a = m; else b = m; }
+    return (a + b) / 2;
+  }
+  function tCdf(t, df) {
+    if (df <= 0) return NaN;
+    if (t === 0) return 0.5;
+    const x = df / (df + t * t);
+    const ib = betai(df / 2, 0.5, x);
+    return t > 0 ? 1 - 0.5 * ib : 0.5 * ib;
+  }
+  const tPdf = (t, df) => Math.exp(gammaLn((df + 1) / 2) - gammaLn(df / 2)) / Math.sqrt(df * Math.PI) * Math.pow(1 + t * t / df, -(df + 1) / 2);
+  function tCrit(alphaTwo, df) { return invCdf(1 - alphaTwo / 2, (x) => tCdf(x, df), 0, 10); }
+  function fCdf(x, d1, d2) {
+    if (x <= 0) return 0;
+    if (!isFinite(x)) return 1;
+    return betai(d1 / 2, d2 / 2, d1 * x / (d1 * x + d2));
+  }
+  const fTail = (x, d1, d2) => Math.max(0, 1 - fCdf(x, d1, d2));
+  function fCrit(alpha, d1, d2) { return invCdf(1 - alpha, (x) => fCdf(x, d1, d2), 0, 10); }
+  function gser(a, x) {
+    const EPS = 3e-14; let ap = a, sum = 1 / a, del = sum;
+    for (let n = 1; n <= 500; n++) { ap++; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * EPS) break; }
+    return sum * Math.exp(-x + a * Math.log(x) - gammaLn(a));
+  }
+  function gcf(a, x) {
+    const EPS = 3e-14, FPMIN = 1e-300; let b = x + 1 - a, c = 1 / FPMIN, d = 1 / b, h = d;
+    for (let i = 1; i <= 500; i++) {
+      const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = b + an / c; if (Math.abs(c) < FPMIN) c = FPMIN; d = 1 / d; const del = d * c; h *= del;
+      if (Math.abs(del - 1) < EPS) break;
+    }
+    return Math.exp(-x + a * Math.log(x) - gammaLn(a)) * h;
+  }
+  function chi2Cdf(x, df) {
+    if (x <= 0) return 0;
+    const a = df / 2, xx = x / 2;
+    return xx < a + 1 ? gser(a, xx) : 1 - gcf(a, xx);
+  }
+  const chi2Tail = (x, df) => Math.max(0, 1 - chi2Cdf(x, df));
+  function chi2Crit(alpha, df) { return invCdf(1 - alpha, (x) => chi2Cdf(x, df), 0, 1); }
+
+  function parseNumbers(str) {
+    const m = String(str).replace(/[，、；;]/g, ' ').match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g);
+    return m ? m.map(Number).filter(Number.isFinite) : [];
+  }
+  function mean(v) { return v.reduce((a, b) => a + b, 0) / v.length; }
+  function quantile(sorted, p) {
+    if (!sorted.length) return NaN;
+    const h = (sorted.length - 1) * p, lo = Math.floor(h), hi = Math.ceil(h);
+    return sorted[lo] + (h - lo) * (sorted[hi] - sorted[lo]);
+  }
+  function describe(values) {
+    const v = values.filter(Number.isFinite).slice();
+    if (v.length < 1) return null;
+    const sorted = v.slice().sort((a, b) => a - b), n = sorted.length, sum = v.reduce((a, b) => a + b, 0);
+    const m = sum / n;
+    const ss = v.reduce((a, x) => a + (x - m) * (x - m), 0);
+    const s2 = n > 1 ? ss / (n - 1) : NaN, s = Math.sqrt(s2);
+    const q1 = quantile(sorted, 0.25), q2 = quantile(sorted, 0.5), q3 = quantile(sorted, 0.75);
+    const counts = new Map(); sorted.forEach(x => counts.set(x, (counts.get(x) || 0) + 1));
+    const maxFreq = Math.max(...counts.values());
+    const modes = maxFreq > 1 ? [...counts.entries()].filter(([, c]) => c === maxFreq).map(([x]) => x) : [];
+    const geometric = v.every(x => x > 0) ? Math.exp(v.reduce((a, x) => a + Math.log(x), 0) / n) : null;
+    return { n, values: v, sorted, sum, mean: m, median: q2, q1, q3, iqr: q3 - q1, min: sorted[0], max: sorted[n - 1], range: sorted[n - 1] - sorted[0], ss, variance: s2, sd: s, se: n > 1 ? s / Math.sqrt(n) : NaN, cv: m !== 0 ? s / Math.abs(m) * 100 : NaN, modes, geometric };
+  }
+  function boxStats(values) {
+    const sorted = values.slice().sort((a, b) => a - b), q1 = quantile(sorted, 0.25), med = quantile(sorted, 0.5), q3 = quantile(sorted, 0.75), iqr = q3 - q1;
+    const lowF = q1 - 1.5 * iqr, highF = q3 + 1.5 * iqr;
+    const inside = sorted.filter(x => x >= lowF && x <= highF);
+    return { q1, med, q3, iqr, lowWhisker: inside.length ? inside[0] : q1, highWhisker: inside.length ? inside[inside.length - 1] : q3, outliers: sorted.filter(x => x < lowF || x > highF), min: sorted[0], max: sorted[sorted.length - 1] };
+  }
+  function tTwoTailP(t, df) { return betai(df / 2, 0.5, df / (df + t * t)); }
+  function anova(groups, alpha = 0.05) {
+    const k = groups.length, N = groups.reduce((a, g) => a + g.values.length, 0);
+    const all = [].concat(...groups.map(g => g.values)), grand = mean(all);
+    const gs = groups.map(g => { const m = mean(g.values); const ss = g.values.reduce((a, x) => a + (x - m) * (x - m), 0); return { name: g.name, values: g.values, n: g.values.length, sum: g.values.reduce((a, x) => a + x, 0), mean: m, sd: Math.sqrt(ss / (g.values.length - 1)), ss, box: boxStats(g.values) }; });
+    const SSA = gs.reduce((a, g) => a + g.n * (g.mean - grand) ** 2, 0);
+    const SSE = gs.reduce((a, g) => a + g.ss, 0), SST = SSA + SSE;
+    const dfA = k - 1, dfE = N - k, dfT = N - 1;
+    const MSA = SSA / dfA, MSE = SSE / dfE, F = MSA / MSE, p = fTail(F, dfA, dfE), Fcrit = fCrit(alpha, dfA, dfE);
+    let letters = null, pairwise = [], sigMatrix = null;
+    if (k >= 2 && k <= 12) {
+      sigMatrix = Array.from({ length: k }, () => Array(k).fill(false));
+      const tcrit = tCrit(alpha, dfE);
+      for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) {
+        const se = Math.sqrt(MSE * (1 / gs[i].n + 1 / gs[j].n)), diff = gs[i].mean - gs[j].mean, t = diff / se, p2 = tTwoTailP(Math.abs(t), dfE), lsd = tcrit * se, sig = p2 < alpha;
+        sigMatrix[i][j] = sigMatrix[j][i] = sig;
+        pairwise.push({ i, j, diff, t, p: p2, lsd, sig });
+      }
+      if (p < alpha) {
+        const notSig = sigMatrix.map(row => row.map(v => !v));
+        const order = [...Array(k).keys()].sort((a, b) => gs[b].mean - gs[a].mean);
+        const rankOf = new Map(order.map((g, idx) => [g, idx]));
+        const cliques = [];
+        const total = 1 << k;
+        for (let mask = 1; mask < total; mask++) {
+          let ok = true;
+          for (let i = 0; i < k && ok; i++) if (mask & (1 << i)) for (let j = i + 1; j < k; j++) if ((mask & (1 << j)) && !notSig[i][j]) { ok = false; break; }
+          if (!ok) continue;
+          let maximal = true;
+          for (let i = 0; i < k; i++) if (!(mask & (1 << i))) {
+            let canAdd = true;
+            for (let j = 0; j < k; j++) if ((mask & (1 << j)) && !notSig[i][j]) { canAdd = false; break; }
+            if (canAdd) { maximal = false; break; }
+          }
+          if (maximal) cliques.push(mask);
+        }
+        cliques.sort((a, b) => {
+          const ra = Math.min(...[...Array(k).keys()].filter(i => a & (1 << i)).map(i => rankOf.get(i)));
+          const rb = Math.min(...[...Array(k).keys()].filter(i => b & (1 << i)).map(i => rankOf.get(i)));
+          return ra - rb || b.toString(2).replace(/0/g, '').length - a.toString(2).replace(/0/g, '').length;
+        });
+        letters = Array.from({ length: k }, () => '');
+        cliques.forEach((mask, idx) => { const ch = String.fromCharCode(97 + idx); for (let i = 0; i < k; i++) if (mask & (1 << i)) letters[i] += ch; });
+      }
+    }
+    return { k, N, grand, groups: gs, SSA, SSE, SST, dfA, dfE, dfT, MSA, MSE, F, p, Fcrit, alpha, eta2: SSA / SST, letters, pairwise, sigMatrix, significant: p < alpha };
+  }
+  function regression(xs, ys) {
+    const n = xs.length;
+    if (n !== ys.length || n < 3) return null;
+    const mx = mean(xs), my = mean(ys);
+    let Lxx = 0, Lyy = 0, Lxy = 0, Sxx = 0, Syy = 0, Sxy = 0;
+    for (let i = 0; i < n; i++) { Lxx += (xs[i] - mx) ** 2; Lyy += (ys[i] - my) ** 2; Lxy += (xs[i] - mx) * (ys[i] - my); Sxx += xs[i] ** 2; Syy += ys[i] ** 2; Sxy += xs[i] * ys[i]; }
+    if (Lxx === 0) return null;
+    const b = Lxy / Lxx, a = my - b * mx, SSR = b * Lxy, SSE = Math.max(0, Lyy - SSR), dfR = 1, dfE = n - 2, dfT = n - 1;
+    const MSR = SSR / dfR, MSE = SSE / dfE, F = MSR / MSE, p = fTail(F, 1, dfE), Fcrit = fCrit(0.05, 1, dfE);
+    const r = Lyy === 0 ? NaN : Lxy / Math.sqrt(Lxx * Lyy), R2 = Lyy === 0 ? NaN : SSR / Lyy;
+    const syx = Math.sqrt(MSE), se_b = syx / Math.sqrt(Lxx), t_b = b / se_b, p_t = tTwoTailP(Math.abs(t_b), dfE);
+    const residual = ys.map((y, i) => y - (a + b * xs[i]));
+    return { n, xs, ys, mx, my, Lxx, Lyy, Lxy, Sxx, Syy, Sxy, b, a, SSR, SSE, SST: Lyy, dfR, dfE, dfT, MSR, MSE, F, p, Fcrit, r, R2, syx, se_b, t_b, p_t, residual, residualBox: boxStats(residual), equation: `ŷ = ${a.toFixed(4)} ${b >= 0 ? '+' : '−'} ${Math.abs(b).toFixed(4)}x` };
+  }
+  return { gammaLn, betai, erf, normPdf, normCdf, normInv, invCdf, tCdf, tPdf, tCrit, tTwoTailP, fCdf, fTail, fCrit, chi2Cdf, chi2Tail, chi2Crit, parseNumbers, mean, quantile, describe, boxStats, anova, regression };
+})();
+
+
+'use strict';
+const DATA = BIOSTAT_DATA;
+const { terms, tf, mcq, worked, formulas } = DATA;
+const STORAGE_KEY = 'biostat-review-v1';
+let store = { rec: {}, lab: { desc: 0, anova: 0, reg: 0 } };
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) { const x = JSON.parse(raw); store.rec = x.rec || {}; store.lab = Object.assign({ desc: 0, anova: 0, reg: 0 }, x.lab || {}); }
+} catch (e) { store = { rec: {}, lab: { desc: 0, anova: 0, reg: 0 } }; }
+function saveStore() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) { /* 仅本次有效 */ } }
+function rec(key) {
+  if (!store.rec[key]) store.rec[key] = { seen: 0, correct: 0, wrong: 0, streak: 0, mastered: false };
+  return store.rec[key];
+}
+function peek(key) { return store.rec[key] || { seen: 0, correct: 0, wrong: 0, streak: 0, mastered: false }; }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function fmt(x, d = 4) { if (x === null || x === undefined || Number.isNaN(x) || !isFinite(x)) return '—'; const v = Number(x); const z = Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v; return z.toFixed(d); }
+function fmtP(p) { if (p === null || p === undefined || Number.isNaN(p)) return '—'; if (p < 0.0001) return '&lt;0.0001'; return p.toFixed(4); }
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toast'); if (!el) return;
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+}
+function moduleCount(type, list) {
+  let mastered = 0, seen = 0, correct = 0, wrong = 0;
+  for (const it of list) { const r = peek(type + ':' + it.id); if (r.mastered) mastered++; seen += r.seen; correct += r.correct; wrong += r.wrong; }
+  return { mastered, seen, correct, wrong, total: list.length, accuracy: correct + wrong ? correct / (correct + wrong) * 100 : null };
+}
+function allProgress() {
+  const mods = [moduleCount('term', terms), moduleCount('tf', tf), moduleCount('mcq', mcq), moduleCount('work', worked)];
+  const mastered = mods.reduce((a, x) => a + x.mastered, 0), total = mods.reduce((a, x) => a + x.total, 0);
+  const correct = mods.reduce((a, x) => a + x.correct, 0), attempts = mods.reduce((a, x) => a + x.correct + x.wrong, 0);
+  return { mods, mastered, total, pct: total ? Math.round(mastered / total * 100) : 0, accuracy: attempts ? correct / attempts * 100 : null };
+}
+const views = ['home', 'terms', 'practice', 'worked', 'lab', 'handbook', 'wrong'];
+let currentView = 'home';
+const termState = { idx: 0, revealed: false, cat: '全部', must: false };
+const practice = { type: 'tf', currentId: null, selected: null, answered: false, sessions: { tf: { total: 0, correct: 0 }, mcq: { total: 0, correct: 0 } } };
+const workedState = { filter: '全部', open: {}, must: false };
+const labState = { tab: 'desc', inputs: {}, results: {} };
+const handbookState = { tab: 'formulas' };
+
+function setNav(view) {
+  const target = (view === 'practice') ? practice.type : view;
+  document.querySelectorAll('#mainnav button').forEach(b => b.classList.toggle('active', b.dataset.nav === target));
+}
+function go(view) {
+  if (view === 'tf' || view === 'mcq') { ensurePractice(view); currentView = 'practice'; }
+  else if (view === 'home') currentView = 'home';
+  else currentView = view;
+  views.forEach(id => { const el = document.getElementById(id); if (el) el.hidden = id !== currentView; });
+  setNav(currentView === 'practice' ? practice.type : currentView);
+  if (currentView === 'practice') renderPractice();
+  else if (currentView === 'home') renderHome();
+  else if (currentView === 'terms') renderTerms();
+  else if (currentView === 'worked') renderWorked();
+  else if (currentView === 'lab') renderLab();
+  else if (currentView === 'handbook') renderHandbook();
+  else if (currentView === 'wrong') renderWrong();
+  window.scrollTo(0, 0);
+}
+function renderHome() {
+  const p = allProgress();
+  const [mt, mf, mm, mw] = p.mods;
+  const mustTerms = terms.filter(t => t.priority === 1);
+  const mustDone = mustTerms.filter(t => peek('term:' + t.id).mastered).length;
+  const wrongCount = getWrongItems().length;
+  const labDone = (store.lab.desc > 0) + (store.lab.anova > 0) + (store.lab.reg > 0);
+  const ringR = 48, circ = 2 * Math.PI * ringR, dash = circ * p.pct / 100;
+  const tasks = [
+    { n: '01', title: '必背名词解释', desc: `先背高频 ${mustTerms.length} 个名词，看到词能说出关键句。`, done: mustDone, total: mustTerms.length, go: 'terms' },
+    { n: '02', title: '判断题＋选择题', desc: '把概念边界刷熟：弃真/纳伪、标准差/标准误、方差分析条件等。', done: mf.mastered + mm.mastered, total: tf.length + mcq.length, go: 'tf' },
+    { n: '03', title: '简答与计算模型', desc: '平均数、中位数、变异系数、正态查表、u/t 检验、卡方、方差分析、回归。', done: mw.mastered, total: worked.length, go: 'worked' },
+    { n: '04', title: '统计实验室', desc: '亲手跑一次单因素方差分析和一元回归，看懂 ANOVA 表、显著性字母、箱线图。', done: labDone, total: 3, go: 'lab' }
+  ];
+  document.getElementById('home').innerHTML = `
+  <section class="hero">
+    <div class="hero-main">
+      <div class="eyebrow">BIOSTATISTICS · FINAL SPRINT</div>
+      <h1>生物统计学，<span>70 分保底。</span></h1>
+      <p>按老师划的题型倒推复习：名词解释抓关键词，判断题刷清概念，计算题套熟模型，应用题拿下单因素方差分析和一元线性回归。不追求全题库满分，先把稳拿的分拿住。</p>
+      <div class="hero-tags"><span>名词解释</span><span>判断题</span><span>简答/计算</span><span>方差分析</span><span>一元回归</span><span>正态分布查表</span></div>
+    </div>
+    <div class="hero-side">
+      <div class="ring-wrap">
+        <div class="ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="${ringR}" fill="none" stroke="#e7ebe6" stroke-width="10"/><circle cx="56" cy="56" r="${ringR}" fill="none" stroke="#187b73" stroke-width="10" stroke-linecap="round" stroke-dasharray="${dash} ${circ}"/></svg><div><strong>${p.pct}%</strong><small>总体掌握度</small></div></div>
+        <div class="ring-label"><b>你的冲刺进度</b><span>已掌握 ${p.mastered} / ${p.total} 个条目<br>${p.accuracy === null ? '还没有作答记录' : '累计正确率 ' + p.accuracy.toFixed(1) + '%'}</span></div>
+      </div>
+      <div class="mini-stats"><div class="mini-stat"><b>${wrongCount}</b><span>错题本待复习</span></div><div class="mini-stat"><b>${labDone}/3</b><span>实验室工具体验</span></div></div>
+      <div class="quick-row"><button class="btn primary" data-go="${wrongCount ? 'wrong' : 'terms'}">${wrongCount ? '打开错题本' : '开始背名词'}</button><button class="btn" data-go="lab">去统计实验室</button></div>
+    </div>
+  </section>
+  <div class="section-head"><div><div class="eyebrow">70-POINT ROUTE</div><h2>70 分保底路线</h2></div><p>先完成这一步，再进入下一步。</p></div>
+  <div class="route-grid">
+    ${tasks.map(t => `<div class="route-card"><span class="num">${t.n} / STEP</span><h3>${t.title}</h3><p>${t.desc}</p><div class="progress-line"><i style="width:${t.total ? t.done / t.total * 100 : 0}%"></i></div><div style="display:flex;justify-content:space-between;align-items:center"><small>${t.done} / ${t.total} 已完成</small><button class="link-btn" data-go="${t.go}">进入 →</button></div></div>`).join('')}
+  </div>
+  <div class="section-head"><div><div class="eyebrow">MODULES</div><h2>复习模块</h2></div><p>手机、电脑均可离线使用；记录保存在当前浏览器。</p></div>
+  <div class="module-grid">
+    <button class="module-card" data-go="terms"><span class="ico teal">名</span><h3>名词解释</h3><p>${terms.length} 个高频名词，卡片式先回忆再对答案。</p><div class="meta"><span>已掌握 <b>${mt.mastered}</b> / ${terms.length}</span><span>→</span></div></button>
+    <button class="module-card" data-go="tf"><span class="ico gold">判</span><h3>判断题</h3><p>${tf.length} 道易错判断，每题1分，专治概念混淆。</p><div class="meta"><span>已掌握 <b>${mf.mastered}</b> / ${tf.length}</span><span>→</span></div></button>
+    <button class="module-card" data-go="mcq"><span class="ico gold">选</span><h3>选择题加练</h3><p>${mcq.length} 道高频单选，来自题库、期中与 A 卷。</p><div class="meta"><span>已掌握 <b>${mm.mastered}</b> / ${mcq.length}</span><span>→</span></div></button>
+    <button class="module-card" data-go="worked"><span class="ico coral">算</span><h3>简答与计算</h3><p>${worked.length} 道带步骤的模型题：平均数、标准差、CV、u/t、χ²、ANOVA、回归。</p><div class="meta"><span>已掌握 <b>${mw.mastered}</b> / ${worked.length}</span><span>→</span></div></button>
+    <button class="module-card" data-go="lab"><span class="ico violet">Σ</span><h3>统计实验室</h3><p>输入数据，实时算描述统计、单因素 ANOVA、一元回归，并画柱状图、箱线图、显著性字母。</p><div class="meta"><span>已体验 <b>${labDone}/3</b></span><span>→</span></div></button>
+    <button class="module-card" data-go="handbook"><span class="ico teal">表</span><h3>公式与查表</h3><p>常用公式手册、标准正态分布表、t / χ² / F 临界值查询和概率计算器。</p><div class="meta"><span>离线速查</span><span>→</span></div></button>
+    <button class="module-card" data-go="wrong"><span class="ico coral">错</span><h3>错题本</h3><p>自动收集做错或还没掌握的知识点，集中重做直到拿下。</p><div class="meta"><span>待复习 <b>${wrongCount}</b> 项</span><span>→</span></div></button>
+  </div>
+  <div class="note-panel"><b>怎么用最稳：</b>① 先把“必背名词”过两轮，能用自己的话写出定义和关键词；② 判断题做到正确率 ≥80%；③ 计算题不要只看答案，先遮住自己写步骤再对；④ 到实验室亲手改数据跑一遍方差分析和回归，考试时才知道表怎么列、图怎么标。</div>`;
+  document.querySelectorAll('#home [data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+}
+function initGlobal() {
+  document.getElementById('homeBtn').addEventListener('click', () => go('home'));
+  document.querySelectorAll('#mainnav button').forEach(b => b.addEventListener('click', () => go(b.dataset.nav)));
+  const modal = document.getElementById('resetModal');
+  document.getElementById('resetBtn').addEventListener('click', () => { modal.hidden = false; });
+  document.getElementById('cancelReset').addEventListener('click', () => { modal.hidden = true; });
+  document.getElementById('confirmReset').addEventListener('click', () => {
+    store = { rec: {}, lab: { desc: 0, anova: 0, reg: 0 } };
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    termState.idx = 0; termState.revealed = false; termState.cat = '全部'; termState.must = false;
+    practice.currentId = null; practice.selected = null; practice.answered = false; practice.sessions = { tf: { total: 0, correct: 0 }, mcq: { total: 0, correct: 0 } };
+    workedState.filter = '全部'; workedState.open = {}; workedState.must = false;
+    labState.results = {}; modal.hidden = true; toast('学习记录已重置'); go('home');
+  });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target;
+    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if (currentView === 'terms') handleTermKey(e);
+    else if (currentView === 'practice') handlePracticeKey(e);
+  });
+  go('home');
+}
+document.addEventListener('DOMContentLoaded', initGlobal);
+
+
+/* ---------- 名词解释 ---------- */
+const TERM_CATS = ['全部', ...Array.from(new Set(terms.map(t => t.category)))];
+function getTermList() {
+  return terms.filter(t => (termState.cat === '全部' || t.category === termState.cat) && (!termState.must || t.priority === 1));
+}
+function renderTerms() {
+  const list = getTermList();
+  if (termState.idx >= list.length) termState.idx = 0;
+  const all = moduleCount('term', terms), mustTerms = terms.filter(t => t.priority === 1);
+  const mustDone = mustTerms.filter(t => peek('term:' + t.id).mastered).length;
+  const filteredDone = list.filter(t => peek('term:' + t.id).mastered).length;
+  const cur = list[termState.idx];
+  document.getElementById('terms').innerHTML = `
+  <div class="module-head"><div><div class="eyebrow">01 / DEFINITIONS</div><h1>名词解释带背</h1><p>共 ${terms.length} 个名词。先看词，自己说出定义和关键词，再点“显示答案”核对。</p></div></div>
+  <div class="metric-strip"><div class="metric"><b>${mustDone}/${mustTerms.length}</b><span>必背名词已掌握</span></div><div class="metric"><b>${all.mastered}/${all.total}</b><span>全部名词已掌握</span></div><div class="metric"><b>${all.accuracy === null ? '—' : all.accuracy.toFixed(1) + '%'}</b><span>自评累计正确率</span></div><div class="metric"><b>${list.length ? filteredDone + '/' + list.length : '0/0'}</b><span>当前筛选进度</span></div></div>
+  <div class="toolbar"><div class="filters">${TERM_CATS.map(c => `<button class="filter ${termState.cat === c ? 'active' : ''}" data-tcat="${c}">${c}</button>`).join('')}<label class="check-label"><input type="checkbox" id="termMust" ${termState.must ? 'checked' : ''}>只看必背</label></div><span class="stage-count">键盘：空格显示答案 · ←/→ 翻卡</span></div>
+  <div class="progress-bar"><i style="width:${list.length ? filteredDone / list.length * 100 : 0}%"></i></div>
+  ${!cur ? `<div class="empty-state"><b>该筛选下暂无名词</b>换一个分类看看。</div>` : `
+  <article class="stage-card">
+    <div class="term-meta"><span class="pill teal">${cur.category}</span><span class="pill ${cur.priority === 1 ? 'gold' : ''}">${cur.priority === 1 ? '必背' : '常考'}</span>${peek('term:' + cur.id).mastered ? '<span class="pill ok">已掌握</span>' : ''}<span class="stage-count" style="margin-left:auto">${termState.idx + 1} / ${list.length}</span></div>
+    <div class="term-word">${esc(cur.term)}</div>
+    ${termState.revealed ? `<div class="term-answer"><p>${cur.def}</p><div class="key-line"><b>答题关键词：</b>${cur.key}</div></div>` : `<p class="term-hint">先在心里或纸上写出它的定义，再显示答案。</p>`}
+    <div class="stage-actions">
+      ${!termState.revealed ? `<button class="btn primary large" id="revealTerm">显示答案</button>` : `<button class="btn ghost" id="hideTerm">收起答案</button><button class="btn teal" id="termKnow">已掌握</button><button class="btn" id="termAgain">还没记住</button>`}
+      <span class="spacer"></span><button class="btn" id="termPrev" ${termState.idx === 0 ? 'disabled' : ''}>← 上一张</button><button class="btn" id="termNext" ${termState.idx >= list.length - 1 ? 'disabled' : ''}>下一张 →</button>
+    </div>
+  </article>`}`;
+  document.querySelectorAll('[data-tcat]').forEach(b => b.addEventListener('click', () => { termState.cat = b.dataset.tcat; termState.idx = 0; termState.revealed = false; renderTerms(); }));
+  const must = document.getElementById('termMust'); if (must) must.addEventListener('change', () => { termState.must = must.checked; termState.idx = 0; termState.revealed = false; renderTerms(); });
+  const reveal = document.getElementById('revealTerm'); if (reveal) reveal.addEventListener('click', () => { termState.revealed = true; renderTerms(); });
+  const hide = document.getElementById('hideTerm'); if (hide) hide.addEventListener('click', () => { termState.revealed = false; renderTerms(); });
+  const know = document.getElementById('termKnow'); if (know) know.addEventListener('click', () => assessTerm(true));
+  const again = document.getElementById('termAgain'); if (again) again.addEventListener('click', () => assessTerm(false));
+  const prev = document.getElementById('termPrev'); if (prev) prev.addEventListener('click', () => { if (termState.idx > 0) { termState.idx--; termState.revealed = false; renderTerms(); } });
+  const next = document.getElementById('termNext'); if (next) next.addEventListener('click', () => { if (termState.idx < list.length - 1) { termState.idx++; termState.revealed = false; renderTerms(); } });
+}
+function assessTerm(ok) {
+  const list = getTermList(), cur = list[termState.idx]; if (!cur) return;
+  const r = rec('term:' + cur.id); r.seen++; if (ok) { r.correct++; r.mastered = true; r.streak = 2; } else { r.wrong++; r.mastered = false; r.streak = 0; }
+  saveStore();
+  if (ok) {
+    toast('已掌握：' + cur.term);
+    if (termState.idx < list.length - 1) { termState.idx++; termState.revealed = false; } else { termState.revealed = false; }
+  } else { toast('已加入错题本，稍后再背'); }
+  renderTerms();
+}
+function handleTermKey(e) {
+  if (e.key === 'ArrowRight') { const list = getTermList(); if (termState.idx < list.length - 1) { termState.idx++; termState.revealed = false; renderTerms(); e.preventDefault(); } }
+  else if (e.key === 'ArrowLeft') { if (termState.idx > 0) { termState.idx--; termState.revealed = false; renderTerms(); e.preventDefault(); } }
+  else if ((e.key === ' ' || e.key === 'Enter') && !(e.target && e.target.tagName === 'BUTTON')) { if (!termState.revealed) { termState.revealed = true; renderTerms(); e.preventDefault(); } }
+}
+
+/* ---------- 判断题 / 选择题 ---------- */
+function ensurePractice(type) {
+  if (practice.type !== type) { practice.type = type; practice.currentId = null; practice.selected = null; practice.answered = false; }
+}
+function practiceList() { return practice.type === 'tf' ? tf : mcq; }
+function pickNextPractice() {
+  const list = practiceList(), prevId = practice.currentId;
+  let pool = list.filter(it => !peek(practice.type + ':' + it.id).mastered);
+  if (!pool.length) { practice.currentId = null; practice.selected = null; practice.answered = false; return; }
+  if (pool.length > 1) { const noSame = pool.filter(it => it.id !== prevId); if (noSame.length) pool = noSame; }
+  const unseen = pool.filter(it => peek(practice.type + ':' + it.id).seen === 0);
+  if (unseen.length) pool = unseen;
+  const it = pool[Math.floor(Math.random() * pool.length)];
+  practice.currentId = it.id; practice.selected = null; practice.answered = false;
+}
+function renderPractice() {
+  const type = practice.type, list = practiceList(), isTF = type === 'tf';
+  if (!practice.currentId && !practice.answered) pickNextPractice();
+  const cur = list.find(it => it.id === practice.currentId);
+  const stats = moduleCount(type, list), sess = practice.sessions[type];
+  const title = isTF ? '判断题冲刺' : '选择题加练';
+  const sub = isTF ? `${list.length} 道判断题，每题1分。答对后立即看解析；连续答对两次即掌握，答错连对清零。` : `${list.length} 道高频单选题，帮助把概念辨析清楚；连续答对两次即掌握。`;
+  let body = '';
+  if (!cur) {
+    body = `<article class="stage-card complete-card"><div class="complete-icon">✓</div><h2>${title}全部掌握！</h2><p>${list.length} 道题都已连续答对两次。可以回首页看看其他模块，或再刷一轮巩固。</p><div class="stage-actions" style="justify-content:center"><button class="btn primary" data-go-home>回到首页</button><button class="btn" id="retryModule">再刷一轮</button></div></article>`;
+  } else {
+    const r = peek(type + ':' + cur.id);
+    const opts = isTF ? ['正确', '错误'] : cur.opts;
+    const correctIndex = isTF ? (cur.a ? 0 : 1) : cur.a;
+    const optHtml = opts.map((text, i) => {
+      const isCorrect = i === correctIndex, chosen = practice.selected === i;
+      let cls = 'opt', mark = '';
+      if (practice.answered) { if (isCorrect) { cls += ' correct'; mark = '✓ 正确答案'; } else if (chosen) { cls += ' wrong'; mark = '✗ 你的选择'; } }
+      return `<button class="${cls}" data-opt="${i}" ${practice.answered ? 'disabled' : ''}><span class="letter">${String.fromCharCode(65 + i)}</span><span class="otext">${esc(text)}</span><span class="mark">${mark}</span></button>`;
+    }).join('');
+    let fb = '';
+    if (practice.answered) {
+      const ok = practice.selected === correctIndex;
+      const fbText = ok ? (r.mastered ? '回答正确，连续答对 2 次，已掌握并移出题库 ✓' : '回答正确，已连对 ' + r.streak + '/2') : '回答错误，连对次数已清零';
+      fb = `<div class="feedback ${ok ? 'ok' : 'bad'}">${fbText}</div><div class="explain"><b>解析：</b>${cur.e}</div>`;
+    }
+    body = `<article class="stage-card">
+      <div class="q-meta"><span class="pill teal">${cur.tag || '统计'}</span>${cur.source ? `<span class="pill">${cur.source}</span>` : ''}<span class="pill ${r.streak >= 2 ? 'ok' : r.streak === 1 ? 'gold' : ''}">${r.mastered ? '已掌握' : r.streak === 1 ? '连对 1/2' : r.seen === 0 ? '新题' : '待巩固'}</span><span class="q-tag-source">${title}</span></div>
+      <div class="q-stem">${esc(cur.q)}</div>
+      <div class="opts">${optHtml}</div>${fb}
+      <div class="stage-actions"><button class="btn primary large" id="nextPractice" ${practice.answered ? '' : 'disabled'}>下一题 →</button><span class="kbd-note">${isTF ? '键盘 1 正确 / 2 错误；答完按 Enter 下一题' : '键盘 A–D 或 1–4 选择；答完按 Enter 下一题'}</span></div>
+    </article>`;
+  }
+  document.getElementById('practice').innerHTML = `
+  <div class="module-head"><div><div class="eyebrow">${isTF ? '02 / TRUE OR FALSE' : '03 / SINGLE CHOICE'}</div><h1>${title}</h1><p>${sub}</p></div><div class="filters"><button class="filter ${isTF ? 'active' : ''}" data-ptype="tf">判断题 ${tf.length}</button><button class="filter ${!isTF ? 'active' : ''}" data-ptype="mcq">选择题 ${mcq.length}</button></div></div>
+  <div class="metric-strip"><div class="metric"><b>${stats.mastered}/${stats.total}</b><span>已掌握题数</span></div><div class="metric"><b>${stats.accuracy === null ? '—' : stats.accuracy.toFixed(1) + '%'}</b><span>累计正确率</span></div><div class="metric"><b>${sess.total}</b><span>本轮已作答</span></div><div class="metric"><b>${sess.total ? Math.round(sess.correct / sess.total * 100) + '%' : '—'}</b><span>本轮正确率</span></div></div>
+  <div class="progress-bar"><i style="width:${stats.total ? stats.mastered / stats.total * 100 : 0}%"></i></div>${body}`;
+  document.querySelectorAll('[data-ptype]').forEach(b => b.addEventListener('click', () => go(b.dataset.ptype)));
+  document.querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => answerPractice(Number(b.dataset.opt))));
+  const next = document.getElementById('nextPractice'); if (next) next.addEventListener('click', nextPracticeQuestion);
+  const home = document.querySelector('[data-go-home]'); if (home) home.addEventListener('click', () => go('home'));
+  const retry = document.getElementById('retryModule'); if (retry) retry.addEventListener('click', () => resetModuleMastery(type));
+}
+function answerPractice(i) {
+  if (practice.answered) return;
+  const type = practice.type, list = practiceList(), cur = list.find(it => it.id === practice.currentId); if (!cur) return;
+  const isTF = type === 'tf', correctIndex = isTF ? (cur.a ? 0 : 1) : cur.a, ok = i === correctIndex;
+  const r = rec(type + ':' + cur.id); r.seen++;
+  if (ok) { r.correct++; r.streak = (r.streak || 0) + 1; if (r.streak >= 2) { r.streak = 2; r.mastered = true; } }
+  else { r.wrong++; r.streak = 0; r.mastered = false; }
+  practice.sessions[type].total++; if (ok) practice.sessions[type].correct++;
+  practice.selected = i; practice.answered = true; saveStore(); renderPractice();
+}
+function nextPracticeQuestion() { if (!practice.answered) return; pickNextPractice(); renderPractice(); }
+function resetModuleMastery(type) {
+  const list = type === 'tf' ? tf : mcq;
+  list.forEach(it => { const r = rec(type + ':' + it.id); r.mastered = false; r.streak = 0; });
+  practice.currentId = null; practice.selected = null; practice.answered = false; saveStore(); pickNextPractice(); renderPractice(); toast('已重置本模块掌握状态，可再刷一轮');
+}
+function handlePracticeKey(e) {
+  if (practice.answered) { if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); nextPracticeQuestion(); } return; }
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  let idx = -1; const k = e.key.toUpperCase();
+  if (k >= '1' && k <= '4') idx = Number(k) - 1;
+  else if (k >= 'A' && k <= 'D') idx = k.charCodeAt(0) - 65;
+  if (idx >= 0) {
+    const count = practice.type === 'tf' ? 2 : mcq[0].opts.length;
+    if (idx < count) { e.preventDefault(); answerPractice(idx); }
+  }
+}
+
+/* ---------- 简答与计算 ---------- */
+const WORKED_TYPES = ['全部', '简答', '计算', '应用'];
+function renderWorked() {
+  const list = worked.filter(w => (workedState.filter === '全部' || w.type === workedState.filter) && (!workedState.must || w.priority === 1)).slice().sort((a, b) => a.priority - b.priority);
+  const all = moduleCount('work', worked), must = worked.filter(w => w.priority === 1), mustDone = must.filter(w => peek('work:' + w.id).mastered).length;
+  const cards = list.map((w, i) => {
+    const r = peek('work:' + w.id), open = !!workedState.open[w.id];
+    return `<article class="worked-card" id="work-${w.id}">
+      <div class="worked-summary"><div class="worked-index">${String(i + 1).padStart(2, '0')}</div><div class="worked-body">
+        <div class="term-meta"><span class="pill violet">${w.type}</span><span class="pill teal">${w.tag}</span><span class="pill ${w.priority === 1 ? 'gold' : ''}">${w.priority === 1 ? '必背模型' : '拓展'}</span>${r.mastered ? '<span class="pill ok">已掌握</span>' : ''}<span class="q-tag-source">${w.source || ''}</span></div>
+        <h3>${w.title}</h3><div class="worked-prompt">${esc(w.prompt)}</div>
+        <div class="worked-actions"><button class="btn ${open ? 'ghost' : 'primary'} small" data-toggle-work="${w.id}">${open ? '收起解析' : '查看解析 / 答案'}</button>${r.mastered ? '' : '<span class="stage-count">做完先自己核对步骤</span>'}</div>
+      </div></div>
+      ${open ? `<div class="worked-detail"><div class="worked-answer">${w.html}</div><div class="self-actions"><button class="btn teal small" data-work-ok="${w.id}">✓ 我会了</button><button class="btn small" data-work-no="${w.id}">再练一次</button><span class="stage-count">关键词：${w.key}</span></div></div>` : ''}
+    </article>`;
+  }).join('');
+  document.getElementById('worked').innerHTML = `
+  <div class="module-head"><div><div class="eyebrow">04 / SHORT ANSWER & CALCULATION</div><h1>简答与计算模型题</h1><p>覆盖 A 卷、期中卷和高频计算：平均数、中位数、变异系数、正态查表、u/t 检验、χ²、单因素方差分析、一元线性回归。先自己写步骤，再展开解析。</p></div></div>
+  <div class="metric-strip"><div class="metric"><b>${all.mastered}/${all.total}</b><span>模型题已掌握</span></div><div class="metric"><b>${mustDone}/${must.length}</b><span>必背模型已掌握</span></div><div class="metric"><b>${all.accuracy === null ? '—' : all.accuracy.toFixed(1) + '%'}</b><span>自评累计正确率</span></div><div class="metric"><b>${worked.length}</b><span>全部模型题</span></div></div>
+  <div class="toolbar"><div class="filters">${WORKED_TYPES.map(t => `<button class="filter ${workedState.filter === t ? 'active' : ''}" data-wfilter="${t}">${t}</button>`).join('')}<label class="check-label"><input type="checkbox" id="workMust" ${workedState.must ? 'checked' : ''}>只看必背</label></div><span class="stage-count">建议先做：w10–w17</span></div>
+  <div class="worked-list">${cards || '<div class="empty-state"><b>没有符合条件的题目</b>切换筛选看看。</div>'}</div>`;
+  document.querySelectorAll('[data-wfilter]').forEach(b => b.addEventListener('click', () => { workedState.filter = b.dataset.wfilter; renderWorked(); }));
+  const mustEl = document.getElementById('workMust'); if (mustEl) mustEl.addEventListener('change', () => { workedState.must = mustEl.checked; renderWorked(); });
+  document.querySelectorAll('[data-toggle-work]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.toggleWork; workedState.open[id] = !workedState.open[id]; const y = window.scrollY; renderWorked(); window.scrollTo(0, y); }));
+  document.querySelectorAll('[data-work-ok]').forEach(b => b.addEventListener('click', () => assessWorked(b.dataset.workOk, true)));
+  document.querySelectorAll('[data-work-no]').forEach(b => b.addEventListener('click', () => assessWorked(b.dataset.workNo, false)));
+}
+function assessWorked(id, ok) {
+  const r = rec('work:' + id); r.seen++; if (ok) { r.correct++; r.mastered = true; r.streak = 2; } else { r.wrong++; r.mastered = false; r.streak = 0; }
+  saveStore(); toast(ok ? '已掌握该模型题' : '已加入错题本，稍后再练'); const y = window.scrollY; renderWorked(); window.scrollTo(0, y);
+}
+
+/* ---------- 错题本 ---------- */
+function getWrongItems() {
+  const out = [];
+  terms.forEach((t, i) => { const r = peek('term:' + t.id); if (!r.mastered && r.wrong > 0) out.push({ kind: 'term', id: t.id, idx: i, label: '名词解释', title: t.term, q: t.category + ' · ' + (t.priority === 1 ? '必背' : '常考'), ans: t.def, exp: t.key }); });
+  tf.forEach(it => { const r = peek('tf:' + it.id); if (!r.mastered && r.wrong > 0) out.push({ kind: 'tf', id: it.id, label: '判断题', title: it.q, q: it.tag + ' · ' + (it.source || ''), ans: it.a ? '正确' : '错误', exp: it.e }); });
+  mcq.forEach(it => { const r = peek('mcq:' + it.id); if (!r.mastered && r.wrong > 0) out.push({ kind: 'mcq', id: it.id, label: '选择题', title: it.q, q: it.tag + ' · ' + (it.source || ''), ans: it.opts[it.a], exp: it.e }); });
+  worked.forEach(it => { const r = peek('work:' + it.id); if (!r.mastered && r.wrong > 0) out.push({ kind: 'work', id: it.id, label: it.type === '应用' ? '应用题' : '简答/计算', title: it.title, q: it.tag + ' · ' + (it.source || ''), ans: it.key, exp: '点开原题查看完整步骤。' }); });
+  return out;
+}
+function renderWrong() {
+  const list = getWrongItems();
+  const body = list.length ? `<div class="wrong-list">${list.map(w => `<article class="wrong-item"><div class="wrong-head"><span class="pill coral">${w.label}</span><span class="pill">${w.q}</span></div><div class="wrong-q">${esc(w.title)}</div><div class="wrong-a"><b>答案/关键词：</b>${w.ans}<br><b>解析：</b>${w.exp}</div><div class="worked-actions"><button class="btn small teal" data-retry-kind="${w.kind}" data-retry-id="${w.id}">重新练习 →</button></div></article>`).join('')}</div>` : `<div class="empty-state"><b>错题本目前是空的 🎉</b>去判断题或选择题做几题，答错的会自动出现在这里；名词解释和简答计算题点“还没记住/再练一次”也会收进来。</div>`;
+  document.getElementById('wrong').innerHTML = `<div class="module-head"><div><div class="eyebrow">REVIEW / MISTAKES</div><h1>错题本</h1><p>只显示还没掌握的错题；掌握后自动移出。共 ${list.length} 项待复习。</p></div><div class="filters"><button class="btn primary" data-go-tf>去刷判断题</button><button class="btn" data-go-mcq>去刷选择题</button></div></div>${body}`;
+  document.querySelectorAll('[data-retry-kind]').forEach(b => b.addEventListener('click', () => retryWrong(b.dataset.retryKind, b.dataset.retryId)));
+  const tfBtn = document.querySelector('[data-go-tf]'); if (tfBtn) tfBtn.addEventListener('click', () => go('tf'));
+  const mcqBtn = document.querySelector('[data-go-mcq]'); if (mcqBtn) mcqBtn.addEventListener('click', () => go('mcq'));
+}
+function retryWrong(kind, id) {
+  if (kind === 'term') { const idx = terms.findIndex(t => t.id === id); termState.cat = '全部'; termState.must = false; termState.idx = Math.max(0, idx); termState.revealed = false; go('terms'); }
+  else if (kind === 'tf' || kind === 'mcq') { ensurePractice(kind); practice.type = kind; practice.currentId = id; practice.selected = null; practice.answered = false; currentView = 'practice'; views.forEach(v => { const el = document.getElementById(v); if (el) el.hidden = v !== 'practice'; }); setNav(kind); renderPractice(); window.scrollTo(0, 0); }
+  else if (kind === 'work') { workedState.filter = '全部'; workedState.must = false; workedState.open[id] = true; go('worked'); setTimeout(() => { const el = document.getElementById('work-' + id); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 80); }
+}
+
+
+/* ---------- 统计实验室 ---------- */
+const LAB_DEFAULTS = {
+  desc: '1.60 1.65 1.63 1.72 1.68 1.60 1.62 1.67 1.70 1.65',
+  anova: 'A：12,14,13,15,13\nB：13,15,14,16,14\nC：18,20,19,17,20',
+  regX: '0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65',
+  regY: '28 34 35 44 47 50 54 56 65 66'
+};
+const CHART_COLORS = ['#1f8a82', '#e0a13b', '#d8664a', '#6655a4', '#2f7fa3', '#789f3b', '#b25d7b', '#5d8d98', '#b38745', '#6b7788', '#8a68ae', '#3e8f63'];
+function parseGroups(text) {
+  const lines = String(text).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  return lines.map((line, i) => {
+    let name, data;
+    const m = line.match(/^([^:：]+)[:：](.*)$/);
+    if (m) { name = m[1].trim(); data = m[2]; } else { name = '第' + (i + 1) + '组'; data = line; }
+    return { name: name || ('第' + (i + 1) + '组'), values: MathStat.parseNumbers(data) };
+  }).filter(g => g.values.length);
+}
+function ensureLab() {
+  if (!labState.inputs.desc) {
+    labState.inputs = Object.assign({}, LAB_DEFAULTS);
+    labState.results.desc = MathStat.describe(MathStat.parseNumbers(LAB_DEFAULTS.desc));
+    labState.results.anova = MathStat.anova(parseGroups(LAB_DEFAULTS.anova));
+    labState.results.reg = MathStat.regression(MathStat.parseNumbers(LAB_DEFAULTS.regX), MathStat.parseNumbers(LAB_DEFAULTS.regY));
+  }
+}
+function renderLab() {
+  ensureLab();
+  const tab = labState.tab;
+  const tabs = [['desc', '描述统计'], ['anova', '单因素方差分析'], ['reg', '一元线性回归']];
+  let panel = '';
+  if (tab === 'desc') {
+    panel = `<div class="lab-grid"><div class="panel"><h3>输入数据</h3><p class="hint">一行数据，用空格、逗号、顿号或换行分开都可以。默认示例是 A 卷 10 名同学身高（m）。</p><textarea id="labDescInput" class="mono" aria-label="描述统计数据">${esc(labState.inputs.desc)}</textarea><div class="worked-actions"><button class="btn primary large" id="runDesc">计算并画箱线图</button><button class="btn" id="resetDesc">载入身高示例</button></div><div class="note-panel"><b>会算：</b>n、均数、中位数、众数、几何均数、极差、四分位数、样本方差 s²、标准差 s、标准误、变异系数 CV。</div></div><div class="panel"><h3>计算结果</h3><div id="labDescResult">${renderDescResult(labState.results.desc)}</div></div></div>`;
+  } else if (tab === 'anova') {
+    panel = `<div class="lab-grid"><div class="panel"><h3>输入各组数据</h3><p class="hint">每行一组，格式：组名：数据（中文/英文冒号均可）。至少 2 组、每组至少 2 个观测。示例为三种肥料下作物产量（kg/区）。</p><textarea id="labAnovaInput" class="mono" style="min-height:150px" aria-label="方差分析分组数据">${esc(labState.inputs.anova)}</textarea><div class="worked-actions"><button class="btn primary large" id="runAnova">运行单因素方差分析</button><button class="btn" id="resetAnova">载入示例数据</button></div><div class="note-panel"><b>输出：</b>ANOVA 表（SS、df、MS、F、P）、多重比较 LSD、显著性字母、柱状图（均数±标准差）与分组箱线图。</div></div><div class="panel"><h3>分析结果与图表</h3><div id="labAnovaResult">${renderAnovaResult(labState.results.anova)}</div></div></div>`;
+  } else {
+    panel = `<div class="lab-grid"><div class="panel"><h3>输入配对数据</h3><p class="hint">x、y 两组数值个数必须相同且 x 不能全相等；建议 n≥3。示例为胰岛素剂量 x 与血糖减少量 y。</p><label class="field-label">自变量 x</label><textarea id="labRegX" class="mono" aria-label="回归自变量x">${esc(labState.inputs.regX)}</textarea><label class="field-label">依变量 y</label><textarea id="labRegY" class="mono" aria-label="回归依变量y">${esc(labState.inputs.regY)}</textarea><div class="worked-actions"><button class="btn primary large" id="runReg">计算回归并绘图</button><button class="btn" id="resetReg">载入示例数据</button></div><div class="note-panel"><b>输出：</b>回归方程、ANOVA 表、F 检验/t 检验、r、R²、估计标准误、散点与回归直线、残差箱线图。</div></div><div class="panel"><h3>回归结果与图表</h3><div id="labRegResult">${renderRegResult(labState.results.reg)}</div></div></div>`;
+  }
+  document.getElementById('lab').innerHTML = `<div class="module-head"><div><div class="eyebrow">05 / STAT LAB</div><h1>统计实验室</h1><p>把公式变成可操作的实验台：改数据、看过程、画图表。考试不能用软件时，也建议在这里反复验证自己的手算结果。</p></div></div><div class="lab-tabs">${tabs.map(([id, name]) => `<button class="tab ${tab === id ? 'active' : ''}" data-lab-tab="${id}">${name}</button>`).join('')}</div>${panel}`;
+  document.querySelectorAll('[data-lab-tab]').forEach(b => b.addEventListener('click', () => { labState.tab = b.dataset.labTab; renderLab(); }));
+  if (tab === 'desc') {
+    document.getElementById('runDesc').addEventListener('click', runDesc);
+    document.getElementById('resetDesc').addEventListener('click', () => { labState.inputs.desc = LAB_DEFAULTS.desc; labState.results.desc = MathStat.describe(MathStat.parseNumbers(LAB_DEFAULTS.desc)); renderLab(); });
+  } else if (tab === 'anova') {
+    document.getElementById('runAnova').addEventListener('click', runAnova);
+    document.getElementById('resetAnova').addEventListener('click', () => { labState.inputs.anova = LAB_DEFAULTS.anova; labState.results.anova = MathStat.anova(parseGroups(LAB_DEFAULTS.anova)); renderLab(); });
+  } else {
+    document.getElementById('runReg').addEventListener('click', runReg);
+    document.getElementById('resetReg').addEventListener('click', () => { labState.inputs.regX = LAB_DEFAULTS.regX; labState.inputs.regY = LAB_DEFAULTS.regY; labState.results.reg = MathStat.regression(MathStat.parseNumbers(LAB_DEFAULTS.regX), MathStat.parseNumbers(LAB_DEFAULTS.regY)); renderLab(); });
+  }
+  bindChartDownloads();
+}
+function runDesc() {
+  const text = document.getElementById('labDescInput').value; labState.inputs.desc = text;
+  const vals = MathStat.parseNumbers(text);
+  if (vals.length < 2) { labState.results.desc = { error: '请至少输入 2 个数值。' }; } else { labState.results.desc = MathStat.describe(vals); store.lab.desc++; saveStore(); toast('描述统计已计算'); }
+  renderLab();
+}
+function runAnova() {
+  const text = document.getElementById('labAnovaInput').value; labState.inputs.anova = text;
+  const groups = parseGroups(text);
+  if (groups.length < 2) { labState.results.anova = { error: '至少需要 2 组数据，每行一组，如 A：12,14,13。' }; }
+  else if (groups.some(g => g.values.length < 2)) { labState.results.anova = { error: '每组至少需要 2 个观测值。' }; }
+  else { labState.results.anova = MathStat.anova(groups); store.lab.anova++; saveStore(); toast('单因素方差分析完成'); }
+  renderLab();
+}
+function runReg() {
+  const tx = document.getElementById('labRegX').value, ty = document.getElementById('labRegY').value; labState.inputs.regX = tx; labState.inputs.regY = ty;
+  const xs = MathStat.parseNumbers(tx), ys = MathStat.parseNumbers(ty);
+  if (xs.length !== ys.length) labState.results.reg = { error: `x 有 ${xs.length} 个数，y 有 ${ys.length} 个数，二者必须一一对应且个数相同。` };
+  else if (xs.length < 3) labState.results.reg = { error: '回归分析至少需要 3 对数据。' };
+  else { const res = MathStat.regression(xs, ys); labState.results.reg = res || { error: 'x 的取值不能全部相同（自变量没有变异，无法估计斜率）。' }; if (res) { store.lab.reg++; saveStore(); toast('一元线性回归完成'); } }
+  renderLab();
+}
+
+/* ---------- SVG 图表 ---------- */
+function niceScale(min, max, ticks = 5) {
+  if (!isFinite(min) || !isFinite(max)) return { min: 0, max: 1, step: 0.2, ticks: [0, .2, .4, .6, .8, 1] };
+  if (min === max) { if (min === 0) { min = -1; max = 1; } else { const d = Math.abs(min) * 0.12 || 1; min -= d; max += d; } }
+  const range = max - min, raw = range / ticks, mag = Math.pow(10, Math.floor(Math.log10(raw))), norm = raw / mag;
+  let step = norm <= 1 ? mag : norm <= 2 ? 2 * mag : norm <= 2.5 ? 2.5 * mag : norm <= 5 ? 5 * mag : 10 * mag;
+  const niceMin = Math.floor(min / step + 1e-12) * step, niceMax = Math.ceil(max / step - 1e-12) * step;
+  const vals = [];
+  for (let v = niceMin; v <= niceMax + step * 0.51; v += step) vals.push(Number(v.toFixed(12)));
+  return { min: niceMin, max: niceMax, step, ticks: vals };
+}
+function tickLabel(v, step) {
+  const s = String(Number(step.toPrecision(6)));
+  const dec = s.includes('.') ? s.split('.')[1].length : 0;
+  return v.toFixed(Math.min(6, dec));
+}
+function shortLabel(s, n = 9) { s = String(s); return s.length > n ? s.slice(0, n) + '…' : s; }
+function chartBarAnova(res) {
+  const groups = res.groups, W = 720, H = 370, m = { l: 60, r: 24, t: 48, b: 66 };
+  const lows = groups.map(g => g.mean - g.sd), highs = groups.map(g => g.mean + g.sd);
+  let lo = Math.min(0, ...lows), hi = Math.max(...highs); if (hi === lo) hi = lo + 1;
+  const pad = (hi - lo) * 0.15; if (lo < 0) lo -= pad; hi += pad;
+  const sc = niceScale(lo, hi, 5), plotW = W - m.l - m.r, plotH = H - m.t - m.b;
+  const y = v => m.t + (sc.max - v) / (sc.max - sc.min) * plotH;
+  const yZero = Math.max(sc.min, Math.min(sc.max, 0));
+  const stepX = plotW / groups.length, bw = Math.min(74, stepX * 0.54);
+  let s = `<svg id="svgAnovaBar" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="单因素方差分析柱状图"><rect width="${W}" height="${H}" fill="#fff"/><text x="${m.l}" y="25" font-size="14" font-weight="700" fill="#12384a" font-family="PingFang SC,Microsoft YaHei,sans-serif">各组均数 ± 标准差（字母不同表示差异显著，α=0.05）</text>`;
+  sc.ticks.forEach(v => { const yy = y(v); s += `<line x1="${m.l}" y1="${yy}" x2="${W - m.r}" y2="${yy}" stroke="${v === 0 ? '#9db1b5' : '#e8edea'}" stroke-width="1"/><text x="${m.l - 9}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#61747c" font-family="system-ui,sans-serif">${tickLabel(v, sc.step)}</text>`; });
+  s += `<line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H - m.b}" stroke="#abc0c1" stroke-width="1"/><line x1="${m.l}" y1="${H - m.b}" x2="${W - m.r}" y2="${H - m.b}" stroke="#abc0c1" stroke-width="1"/>`;
+  groups.forEach((g, i) => {
+    const xc = m.l + stepX * (i + 0.5), x0 = xc - bw / 2, yMean = y(g.mean), y0 = y(yZero), top = Math.min(yMean, y0), hh = Math.max(1, Math.abs(yMean - y0)), col = CHART_COLORS[i % CHART_COLORS.length];
+    s += `<rect x="${x0}" y="${top}" width="${bw}" height="${hh}" rx="5" fill="${col}" fill-opacity="0.78"/>`;
+    const yhi = y(g.mean + (isFinite(g.sd) ? g.sd : 0)), ylo = y(g.mean - (isFinite(g.sd) ? g.sd : 0));
+    s += `<line x1="${xc}" y1="${yhi}" x2="${xc}" y2="${ylo}" stroke="#203a44" stroke-width="1.6"/><line x1="${xc - 9}" y1="${yhi}" x2="${xc + 9}" y2="${yhi}" stroke="#203a44" stroke-width="1.6"/><line x1="${xc - 9}" y1="${ylo}" x2="${xc + 9}" y2="${ylo}" stroke="#203a44" stroke-width="1.6"/>`;
+    if (res.letters && res.letters[i]) s += `<text x="${xc}" y="${yhi - 11}" text-anchor="middle" font-size="18" font-weight="800" fill="#12384a" font-family="Georgia,serif">${res.letters[i]}</text>`;
+    s += `<text x="${xc}" y="${H - 42}" text-anchor="middle" font-size="12" font-weight="700" fill="#172b36" font-family="PingFang SC,Microsoft YaHei,sans-serif">${esc(shortLabel(g.name, 9))}</text><text x="${xc}" y="${H - 23}" text-anchor="middle" font-size="11" fill="#61747c" font-family="system-ui,sans-serif">x̄=${g.mean.toFixed(2)}，s=${g.sd.toFixed(2)}</text>`;
+  });
+  s += `</svg>`;
+  return s;
+}
+function chartBox(items, id = 'svgBox', title = '箱线图') {
+  const W = 720, H = 360, m = { l: 60, r: 24, t: 42, b: 58 };
+  const all = [].concat(...items.map(it => it.values));
+  let lo = Math.min(...all), hi = Math.max(...all); if (lo === hi) { lo -= 1; hi += 1; }
+  const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
+  const sc = niceScale(lo, hi, 5), plotW = W - m.l - m.r, plotH = H - m.t - m.b;
+  const y = v => m.t + (sc.max - v) / (sc.max - sc.min) * plotH;
+  const stepX = plotW / items.length, bw = Math.min(70, stepX * 0.46);
+  const fs = 'font-family="PingFang SC,Microsoft YaHei,sans-serif"';
+  let s = `<svg id="${id}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(title)}"><rect width="${W}" height="${H}" fill="#fff"/><text x="${m.l}" y="24" font-size="14" font-weight="700" fill="#12384a" ${fs}>${esc(title)}</text>`;
+  sc.ticks.forEach(v => { const yy = y(v); s += `<line x1="${m.l}" y1="${yy}" x2="${W - m.r}" y2="${yy}" stroke="#e8edea" stroke-width="1"/><text x="${m.l - 9}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#61747c" font-family="system-ui,sans-serif">${tickLabel(v, sc.step)}</text>`; });
+  s += `<line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H - m.b}" stroke="#abc0c1" stroke-width="1"/><line x1="${m.l}" y1="${H - m.b}" x2="${W - m.r}" y2="${H - m.b}" stroke="#abc0c1" stroke-width="1"/>`;
+  items.forEach((it, i) => {
+    const st = MathStat.boxStats(it.values), xc = m.l + stepX * (i + 0.5), col = CHART_COLORS[i % CHART_COLORS.length];
+    const yq1 = y(st.q1), yq3 = y(st.q3), ymed = y(st.med), ylo = y(st.lowWhisker), yhi = y(st.highWhisker);
+    s += `<line x1="${xc}" y1="${ylo}" x2="${xc}" y2="${yq1}" stroke="${col}" stroke-width="1.6"/><line x1="${xc}" y1="${yhi}" x2="${xc}" y2="${yq3}" stroke="${col}" stroke-width="1.6"/><line x1="${xc - bw * 0.28}" y1="${yhi}" x2="${xc + bw * 0.28}" y2="${yhi}" stroke="${col}" stroke-width="1.8"/><line x1="${xc - bw * 0.28}" y1="${ylo}" x2="${xc + bw * 0.28}" y2="${ylo}" stroke="${col}" stroke-width="1.8"/><rect x="${xc - bw / 2}" y="${Math.min(yq1, yq3)}" width="${bw}" height="${Math.max(2, Math.abs(yq1 - yq3))}" rx="4" fill="${col}" fill-opacity="0.26" stroke="${col}" stroke-width="1.7"/><line x1="${xc - bw / 2}" y1="${ymed}" x2="${xc + bw / 2}" y2="${ymed}" stroke="${col}" stroke-width="3"/>`;
+    it.values.forEach((v, j) => { const jitter = ((j % 7) - 3) * Math.min(3.5, bw / 22); s += `<circle cx="${xc + jitter}" cy="${y(v)}" r="2.4" fill="${col}" fill-opacity="0.62"/>`; });
+    st.outliers.forEach(v => { s += `<circle cx="${xc}" cy="${y(v)}" r="4" fill="#fff" stroke="${col}" stroke-width="1.8"/>`; });
+    s += `<text x="${xc}" y="${H - 24}" text-anchor="middle" font-size="12" font-weight="700" fill="#172b36" ${fs}>${esc(shortLabel(it.name, 12))}</text>`;
+  });
+  s += `</svg>`; return s;
+}
+function chartScatterReg(res) {
+  const xs = res.xs, ys = res.ys, W = 720, H = 370, m = { l: 64, r: 26, t: 42, b: 56 };
+  let xmin = Math.min(...xs), xmax = Math.max(...xs), ymin = Math.min(...ys), ymax = Math.max(...ys);
+  const yl = res.a + res.b * xmin, yr = res.a + res.b * xmax; ymin = Math.min(ymin, yl, yr); ymax = Math.max(ymax, yl, yr);
+  const xp = (xmax - xmin) * 0.08 || 1, yp = (ymax - ymin) * 0.12 || 1; xmin -= xp; xmax += xp; ymin -= yp; ymax += yp;
+  const sx = niceScale(xmin, xmax, 5), sy = niceScale(ymin, ymax, 5), plotW = W - m.l - m.r, plotH = H - m.t - m.b;
+  const X = v => m.l + (v - sx.min) / (sx.max - sx.min) * plotW, Y = v => m.t + (sy.max - v) / (sy.max - sy.min) * plotH;
+  const fs = 'font-family="PingFang SC,Microsoft YaHei,sans-serif"';
+  let s = `<svg id="svgScatter" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一元线性回归散点图与回归直线"><rect width="${W}" height="${H}" fill="#fff"/><text x="${m.l}" y="24" font-size="14" font-weight="700" fill="#12384a" ${fs}>散点图与回归直线　${res.equation}　R²=${res.R2.toFixed(4)}</text>`;
+  sy.ticks.forEach(v => { const yy = Y(v); s += `<line x1="${m.l}" y1="${yy}" x2="${W - m.r}" y2="${yy}" stroke="#e8edea"/><text x="${m.l - 9}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#61747c" font-family="system-ui,sans-serif">${tickLabel(v, sy.step)}</text>`; });
+  sx.ticks.forEach(v => { const xx = X(v); s += `<line x1="${xx}" y1="${m.t}" x2="${xx}" y2="${H - m.b}" stroke="#f0f3f0"/><text x="${xx}" y="${H - m.b + 20}" text-anchor="middle" font-size="11" fill="#61747c" font-family="system-ui,sans-serif">${tickLabel(v, sx.step)}</text>`; });
+  s += `<line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${H - m.b}" stroke="#abc0c1"/><line x1="${m.l}" y1="${H - m.b}" x2="${W - m.r}" y2="${H - m.b}" stroke="#abc0c1"/>`;
+  const x1 = Math.max(sx.min, Math.min(sx.max, Math.min(...xs))), x2 = Math.max(sx.min, Math.min(sx.max, Math.max(...xs)));
+  s += `<line x1="${X(x1)}" y1="${Y(res.a + res.b * x1)}" x2="${X(x2)}" y2="${Y(res.a + res.b * x2)}" stroke="#d96347" stroke-width="2.6" stroke-linecap="round"/>`;
+  xs.forEach((x, i) => { s += `<circle cx="${X(x)}" cy="${Y(ys[i])}" r="4.4" fill="#187b73" fill-opacity="0.84" stroke="#fff" stroke-width="1.2"><title>(${x}, ${ys[i]})</title></circle>`; });
+  s += `<text x="${(m.l + W - m.r) / 2}" y="${H - 12}" text-anchor="middle" font-size="12" fill="#61747c" ${fs}>自变量 x</text><text x="18" y="${(m.t + H - m.b) / 2}" text-anchor="middle" font-size="12" fill="#61747c" transform="rotate(-90 18 ${(m.t + H - m.b) / 2})" ${fs}>依变量 y</text></svg>`;
+  return s;
+}
+function chartResidualBox(res) {
+  const items = [{ name: '残差 e = y − ŷ', values: res.residual }];
+  return chartBox(items, 'svgResidual', '残差箱线图（检查离群值与离散情况）');
+}
+function chartCard(id, title, svg, filename) {
+  return `<div class="chart-card"><div class="chart-head"><h4>${title}</h4><button class="btn small ghost" data-download-svg="${id}" data-file="${filename}">下载 PNG</button></div><div class="svg-wrap">${svg}</div></div>`;
+}
+function bindChartDownloads() {
+  document.querySelectorAll('[data-download-svg]').forEach(b => b.addEventListener('click', () => downloadSvg(b.dataset.downloadSvg, b.dataset.file)));
+}
+function downloadSvg(id, filename) {
+  const svg = document.getElementById(id); if (!svg) return;
+  try {
+    const copy = svg.cloneNode(true); copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    const data = new XMLSerializer().serializeToString(copy);
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas'); canvas.width = 1440; canvas.height = 740; const ctx = canvas.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(blob => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename || 'chart.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); }, 'image/png');
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
+  } catch (e) { toast('下载失败，可长按/右键保存图片'); }
+}
+
+/* ---------- 结果渲染 ---------- */
+function renderDescResult(res) {
+  if (!res) return '<div class="result-empty">点击左侧按钮开始计算。</div>';
+  if (res.error) return `<div class="empty-state"><b>输入有误</b>${res.error}</div>`;
+  const boxSvg = chartBox([{ name: '原始数据', values: res.values }], 'svgDescBox', '数据分布箱线图（Q1–Q3、中位数、1.5 IQR 须）');
+  const cvText = Number.isFinite(res.cv) ? res.cv.toFixed(2) + '%' : '—';
+  return `<div class="metric-grid"><div class="metric-box"><b>${fmt(res.mean, 4)}</b><span>算术平均数 x̄</span></div><div class="metric-box"><b>${fmt(res.median, 4)}</b><span>中位数</span></div><div class="metric-box"><b>${fmt(res.sd, 4)}</b><span>样本标准差 s</span></div><div class="metric-box"><b>${cvText}</b><span>变异系数 CV</span></div></div>
+  <div class="table-scroll"><table class="data-table"><tbody>
+  <tr><td>样本量 n</td><td>${res.n}</td><td>总和 Σx</td><td>${fmt(res.sum, 4)}</td></tr>
+  <tr><td>极差 R</td><td>${fmt(res.range, 4)}</td><td>四分位距 IQR</td><td>${fmt(res.iqr, 4)}</td></tr>
+  <tr><td>Q1 / 中位数 / Q3</td><td>${fmt(res.q1, 4)} / ${fmt(res.median, 4)} / ${fmt(res.q3, 4)}</td><td>众数</td><td>${res.modes.length ? res.modes.map(x => fmt(x, 4)).join('，') : '无（各值频数均为1或并列）'}</td></tr>
+  <tr><td>离均差平方和 SS</td><td>${fmt(res.ss, 6)}</td><td>样本方差 s²</td><td>${fmt(res.variance, 6)}</td></tr>
+  <tr><td>标准误 s/√n</td><td>${fmt(res.se, 4)}</td><td>几何平均数</td><td>${res.geometric === null ? '不适用（含非正数）' : fmt(res.geometric, 4)}</td></tr>
+  </tbody></table></div><p class="hint">计算口径：s²=Σ(x−x̄)²/(n−1)，s=√s²，CV=s/x̄×100%；中位数和四分位数先排序，Q1、Q3 按常用线性插值法（R type-7）计算。</p>${chartCard('svgDescBox', '箱线图', boxSvg, '描述统计-箱线图.png')}`;
+}
+function renderAnovaResult(res) {
+  if (!res) return '<div class="result-empty">点击左侧按钮运行方差分析。</div>';
+  if (res.error) return `<div class="empty-state"><b>输入有误</b>${res.error}</div>`;
+  const groupRows = res.groups.map((g, i) => `<tr><td>${esc(g.name)}</td><td>${g.n}</td><td>${fmt(g.sum, 2)}</td><td>${fmt(g.mean, 4)}</td><td>${fmt(g.sd, 4)}</td><td>${fmt(g.ss, 4)}</td><td><b>${res.letters ? res.letters[i] : '—'}</b></td></tr>`).join('');
+  const pairRows = res.pairwise.map(p => `<tr><td>${esc(res.groups[p.i].name)} vs ${esc(res.groups[p.j].name)}</td><td>${fmt(p.diff, 4)}</td><td>${fmt(p.lsd, 4)}</td><td>${fmtP(p.p)}</td><td>${p.sig ? '<b style="color:#1b7a55">显著</b>' : '不显著'}</td></tr>`).join('');
+  const conclusion = res.significant ? `F=${fmt(res.F, 4)} &gt; F₀.₀₅(${res.dfA},${res.dfE})=${fmt(res.Fcrit, 4)}，P=${fmtP(res.p)}&lt;0.05，拒绝 H0：各组总体均数不全相等，差异${res.p < 0.01 ? '极显著' : '显著'}。` : `F=${fmt(res.F, 4)} &lt; F₀.₀₅(${res.dfA},${res.dfE})=${fmt(res.Fcrit, 4)}，P=${fmtP(res.p)}&gt;0.05，不拒绝 H0，尚不能认为各组总体均数有显著差异，不进行多重比较。`;
+  return `<div class="metric-grid"><div class="metric-box"><b>${fmt(res.F, 4)}</b><span>F 统计量</span></div><div class="metric-box"><b>${fmtP(res.p)}</b><span>P 值</span></div><div class="metric-box"><b>${(res.eta2 * 100).toFixed(2)}%</b><span>处理解释变异 η²</span></div><div class="metric-box"><b>${fmt(res.MSE, 4)}</b><span>误差均方 MSE</span></div></div>
+  <p class="hint"><b>方差分析表</b>（总均数 x̄=${fmt(res.grand, 4)}，k=${res.k} 组，N=${res.N}）</p><div class="table-scroll"><table class="data-table"><thead><tr><th>变异来源</th><th>SS</th><th>df</th><th>MS</th><th>F</th><th>P</th></tr></thead><tbody>
+  <tr><td>组间（处理）</td><td>${fmt(res.SSA, 4)}</td><td>${res.dfA}</td><td>${fmt(res.MSA, 4)}</td><td><b>${fmt(res.F, 4)}</b></td><td>${fmtP(res.p)}</td></tr>
+  <tr><td>组内（误差）</td><td>${fmt(res.SSE, 4)}</td><td>${res.dfE}</td><td>${fmt(res.MSE, 4)}</td><td></td><td></td></tr>
+  <tr class="total-row"><td>总变异</td><td>${fmt(res.SST, 4)}</td><td>${res.dfT}</td><td></td><td></td><td></td></tr></tbody></table></div>
+  <p class="hint"><b>各组描述统计</b></p><div class="table-scroll"><table class="data-table"><thead><tr><th>组别</th><th>n</th><th>Σx</th><th>均数 x̄ᵢ</th><th>标准差 sᵢ</th><th>组内SS</th><th>显著性字母</th></tr></thead><tbody>${groupRows}</tbody></table></div>
+  ${res.significant ? `<p class="hint"><b>多重比较（Fisher LSD，α=0.05）</b>：差异≥LSD 判为显著；字母相同表示差异不显著，字母不同表示显著。</p><div class="table-scroll"><table class="data-table"><thead><tr><th>比较组</th><th>均数差</th><th>LSD₀.₀₅</th><th>P 值</th><th>结论</th></tr></thead><tbody>${pairRows}</tbody></table></div>` : ''}
+  <p class="hint"><b>结论：</b>${conclusion}</p>
+  ${chartCard('svgAnovaBar', '柱状图（均数 ± 标准差，标显著性字母）', chartBarAnova(res), '方差分析-柱状图.png')}
+  ${chartCard('svgAnovaBox', '分组箱线图', chartBox(res.groups.map(g => ({ name: g.name, values: g.values })), 'svgAnovaBox', '各组数据箱线图'), '方差分析-箱线图.png')}`;
+}
+function renderRegResult(res) {
+  if (!res) return '<div class="result-empty">点击左侧按钮计算回归。</div>';
+  if (res.error) return `<div class="empty-state"><b>输入有误</b>${res.error}</div>`;
+  const conclusion = res.p < 0.05 ? `F=${fmt(res.F, 3)}，P=${fmtP(res.p)}&lt;0.05，回归关系${res.p < 0.01 ? '极显著' : '显著'}；R²=${fmt(res.R2, 4)}，说明回归可解释依变量 y 约 ${(res.R2 * 100).toFixed(2)}% 的变异。斜率 b 的 t 检验 |t|=${fmt(Math.abs(res.t_b), 3)}，P=${fmtP(res.p_t)}，结论一致。` : `F=${fmt(res.F, 3)}，P=${fmtP(res.p)}&gt;0.05，回归关系不显著，不宜用该方程作预测。`;
+  return `<div class="calc-result" style="margin-top:0"><span class="pill teal">回归方程</span><div class="big">${res.equation}</div><div class="hint" style="margin-top:6px">b=${fmt(res.b, 4)}：x 每增加 1 个单位，y 平均${res.b >= 0 ? '增加' : '减少'} ${fmt(Math.abs(res.b), 4)} 个单位；a=${fmt(res.a, 4)} 是 x=0 时的估计值。</div></div>
+  <div class="metric-grid"><div class="metric-box"><b>${fmt(res.r, 4)}</b><span>相关系数 r</span></div><div class="metric-box"><b>${fmt(res.R2, 4)}</b><span>决定系数 R²</span></div><div class="metric-box"><b>${fmt(res.F, 3)}</b><span>F 统计量（1,${res.dfE}）</span></div><div class="metric-box"><b>${fmtP(res.p)}</b><span>P 值</span></div></div>
+  <p class="hint"><b>回归方差分析表</b></p><div class="table-scroll"><table class="data-table"><thead><tr><th>变异来源</th><th>df</th><th>SS</th><th>MS</th><th>F</th><th>P</th></tr></thead><tbody>
+  <tr><td>回归</td><td>${res.dfR}</td><td>${fmt(res.SSR, 4)}</td><td>${fmt(res.MSR, 4)}</td><td><b>${fmt(res.F, 3)}</b></td><td>${fmtP(res.p)}</td></tr>
+  <tr><td>残差（剩余）</td><td>${res.dfE}</td><td>${fmt(res.SSE, 4)}</td><td>${fmt(res.MSE, 4)}</td><td></td><td></td></tr>
+  <tr class="total-row"><td>总变异</td><td>${res.dfT}</td><td>${fmt(res.SST, 4)}</td><td></td><td></td><td></td></tr></tbody></table></div>
+  <div class="table-scroll"><table class="data-table"><tbody>
+  <tr><td>n；x̄；ȳ</td><td>${res.n}；${fmt(res.mx, 4)}；${fmt(res.my, 4)}</td><td>回归系数 b；截距 a</td><td>${fmt(res.b, 4)}；${fmt(res.a, 4)}</td></tr>
+  <tr><td>Lxx；Lyy；Lxy</td><td>${fmt(res.Lxx, 5)}；${fmt(res.Lyy, 4)}；${fmt(res.Lxy, 5)}</td><td>估计标准误 s<sub>y·x</sub>；s<sub>b</sub></td><td>${fmt(res.syx, 4)}；${fmt(res.se_b, 4)}</td></tr>
+  <tr><td>斜率检验 t（df=${res.dfE}）</td><td>${fmt(res.t_b, 4)}</td><td>斜率检验 P</td><td>${fmtP(res.p_t)}</td></tr>
+  </tbody></table></div>
+  <p class="hint"><b>结论：</b>${conclusion}</p>
+  ${chartCard('svgScatter', '散点图与回归直线', chartScatterReg(res), '一元回归-散点与回归线.png')}
+  ${chartCard('svgResidual', '残差箱线图', chartResidualBox(res), '一元回归-残差箱线图.png')}`;
+}
+
+
+/* ---------- 公式与查表 ---------- */
+function renderHandbook() {
+  const tab = handbookState.tab;
+  const tabs = [['formulas', '公式手册'], ['normal', '标准正态分布表'], ['critical', 't / χ² / F 临界值']];
+  let body = '';
+  if (tab === 'formulas') {
+    const cats = Array.from(new Set(formulas.map(f => f.cat)));
+    body = `<div class="note-panel"><b>使用建议：</b>先背“描述统计、假设检验、方差分析、回归相关”四组公式。考试允许带计算器和正态分布表时，重点练代入与查表；公式不要死记符号，要会说出每个量的含义。</div>${cats.map(cat => `<div class="group-title">${cat}</div><div class="formula-grid">${formulas.filter(f => f.cat === cat).map(f => `<div class="formula-card"><div class="fname">${f.name}</div><div class="fexpr">${f.expr}</div><div class="fnote">${f.note}</div></div>`).join('')}</div>`).join('')}`;
+  } else if (tab === 'normal') {
+    body = `<div class="lab-grid"><div class="panel"><h3>正态分布概率计算器</h3><p class="hint">输入总体均数 μ、标准差 σ（注意题目若写 N(μ,σ²)，第二个数是方差）和观测值 x，自动标准化并查表。</p><div class="calc-row"><div><label class="field-label">均数 μ</label><input type="number" step="any" id="normMu" value="8"></div><div><label class="field-label">标准差 σ</label><input type="number" step="any" id="normSigma" value="2"></div><div><label class="field-label">观测值 x</label><input type="number" step="any" id="normX" value="10"></div></div><div class="worked-actions"><button class="btn primary" id="calcNorm">计算概率</button><button class="btn" id="resetNorm">重置为 N(8,4) 示例</button></div><div class="calc-result" id="normResult"></div></div><div class="panel"><h3>常用标准化结论</h3><div class="formula-card"><div class="fexpr">u = (X − μ) / σ ~ N(0,1)</div><div class="fnote">P(μ−σ &lt; X &lt; μ+σ)=0.6826<br>P(μ−2σ &lt; X &lt; μ+2σ)=0.9545<br>P(μ−3σ &lt; X &lt; μ+3σ)=0.9973</div></div><div class="note-panel"><b>双侧临界值：</b>α=0.10 → u=1.645；α=0.05 → u=1.96；α=0.01 → u=2.576。<br><b>查表：</b>Φ(1.00)=0.8413，所以 P(X&lt;10)=0.8413，P(X&gt;10)=0.1587。</div></div></div>
+    <div class="group-title">标准正态分布表：Φ(z)=P(Z≤z)，z≥0</div>
+    <p class="hint" style="margin-bottom:10px">负 z 用对称性：Φ(−z)=1−Φ(z)。例如 Φ(−1.96)=1−0.9750=0.0250。表值保留 4 位小数。</p>
+    <div class="normal-table-wrap"><table class="normal-table"><thead><tr><th>z</th>${Array.from({ length: 10 }, (_, j) => `<th>${(j / 100).toFixed(2).slice(1)}</th>`).join('')}</tr></thead><tbody>${zhTableRows()}</tbody></table></div>`;
+  } else {
+    const tRows = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,40,60,120];
+    const chiRows = Array.from({ length: 30 }, (_, i) => i + 1);
+    const fCols = [3,4,5,6,8,10,12,15,20,30,60];
+    body = `<div class="panel" style="margin-bottom:14px"><h3>临界值速查器</h3><p class="hint">选择分布和 α，输入自由度，自动计算临界值。t 分布默认给出双侧临界值 t<sub>α/2,df</sub>；χ²、F 均为右尾上侧临界值。</p><div class="calc-row" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div><label class="field-label">分布</label><select id="critDist"><option value="t">t 分布（双侧）</option><option value="z">标准正态 Z</option><option value="chi2">χ² 分布（右尾）</option><option value="f">F 分布（右尾）</option></select></div><div><label class="field-label">显著性水平 α</label><select id="critAlpha"><option value="0.10">0.10</option><option value="0.05" selected>0.05</option><option value="0.01">0.01</option></select></div><div><label class="field-label">df（或 df₁ 分子）</label><input type="number" id="critDf1" value="9" min="1" step="1"></div><div><label class="field-label">df₂（分母，仅 F）</label><input type="number" id="critDf2" value="12" min="1" step="1"></div><div><button class="btn primary" id="calcCrit" style="width:100%">查询临界值</button></div></div><div class="calc-result" id="critResult"></div></div>
+    <div class="group-title">t 分布双侧临界值表</div><div class="table-scroll"><table class="data-table"><thead><tr><th>df</th>${[0.10,0.05,0.01].map(a => `<th>双侧 α=${a.toFixed(2)}</th>`).join('')}</tr></thead><tbody>${tRows.map(df => `<tr><td>${df}</td>${[0.10,0.05,0.01].map(a => `<td>${MathStat.tCrit(a, df).toFixed(3)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="group-title">χ² 分布右尾临界值表</div><div class="table-scroll"><table class="data-table"><thead><tr><th>df</th>${[0.10,0.05,0.01].map(a => `<th>右尾 α=${a.toFixed(2)}</th>`).join('')}</tr></thead><tbody>${chiRows.map(df => `<tr><td>${df}</td>${[0.10,0.05,0.01].map(a => `<td>${MathStat.chi2Crit(a, df).toFixed(3)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="group-title">F 分布右尾临界值表（α=0.05）</div><div class="table-scroll"><table class="data-table"><thead><tr><th>df₁ ＼ df₂</th>${fCols.map(d => `<th>${d}</th>`).join('')}</tr></thead><tbody>${[1,2,3,4,5,6,8,10].map(d1 => `<tr><td>${d1}</td>${fCols.map(d2 => `<td>${MathStat.fCrit(0.05, d1, d2).toFixed(2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="hint">需要 α=0.01 或其他自由度时用上方“临界值速查器”。例如 F₀.₀₅(2,12)=3.885，F₀.₀₁(2,12)≈6.927；t₀.₀₂₅,₁₂=2.179；χ²₀.₀₅,₃=7.815。</p>`;
+  }
+  document.getElementById('handbook').innerHTML = `<div class="module-head"><div><div class="eyebrow">06 / FORMULAS & TABLES</div><h1>公式与查表</h1><p>公式手册、标准正态分布表、t / χ² / F 临界值。离线可用，也可用浏览器打印成纸质速查表。</p></div><div class="filters"><button class="btn small" id="printHandbook">打印 / 保存 PDF</button></div></div><div class="lab-tabs">${tabs.map(([id, name]) => `<button class="tab ${tab === id ? 'active' : ''}" data-hb-tab="${id}">${name}</button>`).join('')}</div>${body}`;
+  document.querySelectorAll('[data-hb-tab]').forEach(b => b.addEventListener('click', () => { handbookState.tab = b.dataset.hbTab; renderHandbook(); }));
+  const print = document.getElementById('printHandbook'); if (print) print.addEventListener('click', () => window.print());
+  if (tab === 'normal') {
+    const calc = () => updateNormalCalc();
+    document.getElementById('calcNorm').addEventListener('click', calc);
+    document.getElementById('resetNorm').addEventListener('click', () => { document.getElementById('normMu').value = 8; document.getElementById('normSigma').value = 2; document.getElementById('normX').value = 10; updateNormalCalc(); });
+    updateNormalCalc();
+  } else if (tab === 'critical') {
+    document.getElementById('calcCrit').addEventListener('click', updateCritCalc);
+    document.getElementById('critDist').addEventListener('change', updateCritCalc);
+    document.getElementById('critAlpha').addEventListener('change', updateCritCalc);
+    updateCritCalc();
+  }
+}
+function zhTableRows() {
+  let html = '';
+  for (let zi = 0; zi <= 39; zi++) {
+    const z = zi / 10;
+    html += `<tr><th>${z.toFixed(1)}</th>`;
+    for (let j = 0; j < 10; j++) html += `<td>${MathStat.normCdf(z + j / 100).toFixed(4)}</td>`;
+    html += `</tr>`;
+  }
+  return html;
+}
+function updateNormalCalc() {
+  const mu = Number(document.getElementById('normMu').value), sigma = Number(document.getElementById('normSigma').value), x = Number(document.getElementById('normX').value);
+  const out = document.getElementById('normResult');
+  if (!isFinite(mu) || !isFinite(sigma) || !isFinite(x) || sigma <= 0) { out.innerHTML = '<span style="color:#b33b38">请输入有效的 μ、x，且 σ 必须大于 0。</span>'; return; }
+  const z = (x - mu) / sigma, p = MathStat.normCdf(z), right = 1 - p, two = 2 * (1 - MathStat.normCdf(Math.abs(z)));
+  out.innerHTML = `<div class="hint">标准化：u=(x−μ)/σ=(${x}−${mu})/${sigma} = <b>${z.toFixed(4)}</b></div><div class="big">P(X≤${x}) = Φ(${z.toFixed(4)}) = ${p.toFixed(4)}</div><div class="calc-kv"><div>P(X＞${x}) = <b>${right.toFixed(4)}</b></div><div>双侧 P(|Z|≥${Math.abs(z).toFixed(3)}) = <b>${two.toFixed(4)}</b></div></div>`;
+}
+function updateCritCalc() {
+  const dist = document.getElementById('critDist').value, alpha = Number(document.getElementById('critAlpha').value), df1 = Math.round(Number(document.getElementById('critDf1').value)), df2 = Math.round(Number(document.getElementById('critDf2').value));
+  const out = document.getElementById('critResult'); let html = '';
+  if (dist === 'z') {
+    const z2 = MathStat.normInv(1 - alpha / 2), z1 = MathStat.normInv(1 - alpha);
+    html = `<div class="hint">标准正态分布 Z ~ N(0,1)，α=${alpha}</div><div class="big">双侧临界值 u<sub>α/2</sub> = ${z2.toFixed(4)}</div><div class="calc-kv"><div>单侧右尾临界值 u<sub>α</sub> = <b>${z1.toFixed(4)}</b></div><div>双侧拒绝域：|u| ≥ <b>${z2.toFixed(4)}</b></div></div>`;
+  } else if (dist === 't') {
+    if (!(df1 >= 1)) { out.innerHTML = '<span style="color:#b33b38">自由度必须是正整数。</span>'; return; }
+    const t2 = MathStat.tCrit(alpha, df1), t1 = MathStat.invCdf(1 - alpha, x => MathStat.tCdf(x, df1), 0, 20);
+    html = `<div class="hint">t 分布，自由度 df=${df1}，α=${alpha}</div><div class="big">双侧临界值 t<sub>α/2,${df1}</sub> = ${t2.toFixed(4)}</div><div class="calc-kv"><div>单侧右尾临界值 t<sub>α,${df1}</sub> ≈ <b>${t1.toFixed(4)}</b></div><div>双侧拒绝域：|t| ≥ <b>${t2.toFixed(4)}</b></div></div>`;
+  } else if (dist === 'chi2') {
+    if (!(df1 >= 1)) { out.innerHTML = '<span style="color:#b33b38">自由度必须是正整数。</span>'; return; }
+    const c = MathStat.chi2Crit(alpha, df1);
+    html = `<div class="hint">χ² 分布，自由度 df=${df1}，右尾 α=${alpha}</div><div class="big">χ²<sub>${alpha},${df1}</sub> = ${c.toFixed(4)}</div><div class="calc-kv"><div>拒绝域：χ² ≥ <b>${c.toFixed(4)}</b></div><div>自由度为 1 的 2×2 表可作连续性矫正</div></div>`;
+  } else {
+    if (!(df1 >= 1 && df2 >= 1)) { out.innerHTML = '<span style="color:#b33b38">两个自由度都必须是正整数。</span>'; return; }
+    const f = MathStat.fCrit(alpha, df1, df2);
+    html = `<div class="hint">F 分布，分子自由度 df₁=${df1}，分母自由度 df₂=${df2}，右尾 α=${alpha}</div><div class="big">F<sub>${alpha}(${df1},${df2})</sub> = ${f.toFixed(4)}</div><div class="calc-kv"><div>拒绝域：F ≥ <b>${f.toFixed(4)}</b></div><div>用于方差分析/回归整体检验（右侧）</div></div>`;
+  }
+  out.innerHTML = html;
+}
+
+</script>
+</body>
+</html>
