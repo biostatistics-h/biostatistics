@@ -1,14 +1,14 @@
-# Biostatistics
-
-生物统计学 · 期末冲刺（离线复习小程序）
+# 生物统计学 · 期末冲刺
 
 离线优先的单文件复习小程序，覆盖名词解释、判断题、选择题、简答/计算模型、单因素方差分析、一元线性回归、公式与查表。
 
 ## 在线使用
 
-开启 GitHub Pages 后访问：
+在线网址（手机和电脑通用）：
 
-https://huangyuxiang-create.github.io/biostat-review/
+https://biostatistics-hub.github.io/biostatistics/
+
+该站点由仓库 `biostatistics` 通过 GitHub Pages 发布；旧地址已迁移，请使用上面的新网址。
 
 手机和电脑使用同一个链接即可。学习记录（掌握度、错题本）只保存在各自浏览器的本地存储中，不会上传到服务器。
 
